@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "IHSANKU - Manajemen Pesantren & Portal Wali",
+    "slug": "ihsanku-tahap-3",
+    "version": "3.0.0",
+    "orientation": "portrait",
+    "scheme": "ihsanku",
+    "userInterfaceStyle": "light",
+ 
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "id.ac.umm.informatika.ihsanku",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "IHSANKU memerlukan akses lokasi saat aplikasi digunakan untuk mencatat titik pengawasan asrama Musyrif dan menampilkan jarak referensi ke Pondok Pesantren.",
+        "NSMotionUsageDescription": "IHSANKU menggunakan sensor gerak perangkat (Accelerometer & Gyroscope) untuk memantau aktivitas patroli asrama dan demonstrasi sensor."
+      }
+    },
+    "android": {
+      "package": "id.ac.umm.informatika.ihsanku",
+      "adaptiveIcon": {
+        "backgroundColor": "#065F46"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "IHSANKU memerlukan izin lokasi saat digunakan untuk pencatatan titik pengawasan asrama dan referensi lokasi pesantren."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#065F46"
+        }
+      ],
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

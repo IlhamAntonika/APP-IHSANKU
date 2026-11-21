@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Expo & Metro
+.expo/
+.expo-shared/
+dist/
+web-build/
+.metro-health-check*
+
+# Native build outputs
+android/
+ios/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Environment & Secrets (NEVER commit secrets/tokens)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.secret.json
+google-services.json
+GoogleService-Info.plist
+
+# Logs & Cache
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+*.tsbuildinfo
+coverage/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/settings.json
