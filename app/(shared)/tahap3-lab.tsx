@@ -25,7 +25,7 @@ import {
 } from '../../services/device/sensorService';
 import { TelephonyService } from '../../services/communication/telephonyService';
 import { Colors } from '../../constants/colors';
-import { Spacing, Radius } from '../../constants/spacing';
+import { Spacing, Radius, TouchTarget } from '../../constants/spacing';
 import { Typography } from '../../constants/typography';
 
 /**
@@ -220,6 +220,9 @@ export default function Tahap3LabScreen() {
                   key={fm.key}
                   style={[styles.chip, active && styles.chipActive]}
                   onPress={() => setMockFailure(fm.key)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={`Simulasi error HTTP ${fm.label}`}
                 >
                   <Text style={[styles.chipText, active && styles.chipTextActive]}>{fm.label}</Text>
                 </TouchableOpacity>
@@ -249,7 +252,12 @@ export default function Tahap3LabScreen() {
 
           <View style={styles.logHeaderRow}>
             <Text style={styles.subLabel}>Log Request Aman (Token Redacted) — {apiLogs.length}</Text>
-            <TouchableOpacity onPress={clearApiRequestLogs}>
+            <TouchableOpacity
+              onPress={clearApiRequestLogs}
+              accessibilityRole="button"
+              accessibilityLabel="Bersihkan log request API"
+              style={styles.clearLinkButton}
+            >
               <Text style={styles.clearLink}>Bersihkan</Text>
             </TouchableOpacity>
           </View>
@@ -482,12 +490,15 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.sm,
   },
   chip: {
+    minHeight: TouchTarget.minSize,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radius.sm,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.surfaceSecondary,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   chipActive: {
     backgroundColor: Colors.primary,
@@ -510,6 +521,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: Spacing.xs,
+  },
+  clearLinkButton: {
+    minHeight: 44,
+    minWidth: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   clearLink: {
     fontSize: 12,

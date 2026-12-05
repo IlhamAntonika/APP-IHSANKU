@@ -42,6 +42,7 @@ export default function MusyrifDashboardScreen() {
     },
     { label: 'Riwayat Izin', icon: '≡', route: '/(musyrif)/permission-history' },
     { label: 'Patroli LBS', icon: '📍', route: '/(musyrif)/patrol-lbs' },
+    { label: 'Lab Tahap 4', icon: '🧪', route: '/(shared)/tahap4-lab' },
     { label: 'Lab Tahap 3', icon: '⚙', route: '/(shared)/tahap3-lab' },
   ];
 

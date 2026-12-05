@@ -18,7 +18,8 @@ interface AppHeaderProps {
 /**
  * AppHeader — Header / App Bar Konsisten IHSANKU
  * Mempertahankan tombol Kembali (<), ? Panduan, dan Ganti Role,
- * serta menambahkan akses cepat ke Lab Fitur Tahap 3 (API, LBS, Sensor, Komunikasi, Lifecycle).
+ * serta akses cepat ke Lab Tahap 4 (testing, profiling, keamanan, aksesibilitas).
+ * Lab Tahap 3 tetap dapat dibuka melalui tautan di dalam Lab Tahap 4.
  */
 export const AppHeader: React.FC<AppHeaderProps> = ({
   title,
@@ -77,11 +78,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         {showLabButton && (
           <TouchableOpacity
             style={styles.actionPill}
-            onPress={() => router.push('/(shared)/tahap3-lab' as any)}
+            onPress={() => router.push('/(shared)/tahap4-lab' as any)}
             accessibilityRole="button"
-            accessibilityLabel="Buka halaman demonstrasi dan pengujian fitur Tahap 3"
+            accessibilityLabel="Buka halaman pengujian, profiling, keamanan, dan aksesibilitas Tahap 4"
           >
-            <Text style={styles.actionPillText}>Lab T3</Text>
+            <Text style={styles.actionPillText}>Lab T4</Text>
           </TouchableOpacity>
         )}
         {showGuideButton && (
@@ -166,7 +167,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   actionPill: {
-    minHeight: 38,
+    minHeight: TouchTarget.minSize,
     paddingHorizontal: 8,
     borderRadius: Radius.sm,
     backgroundColor: Colors.primaryDark,

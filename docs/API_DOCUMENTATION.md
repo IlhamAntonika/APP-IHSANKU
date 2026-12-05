@@ -49,3 +49,9 @@ Seluruh permintaan jaringan pada aplikasi **IHSANKU** tidak pernah menempatkan U
 
 ## 4. Catatan Status Backend
 Saat ini belum ada server backend produksi yang aktif secara publik, sehingga aplikasi berjalan menggunakan **Mock API Adapter** (`services/api/mockApiAdapter.ts`) sebagai default. Mock API Adapter menyediakan response JSON realistis dan mendukung injeksi error (`400`, `401`, `403`, `404`, `408`, `409`, `429`, `500`, `timeout`, `network_offline`) untuk pengujian end-to-end di halaman `Lab T3`.
+
+## 5. Pembaruan Keamanan Tahap 4
+- **Wajib HTTPS pada mode remote:** `services/api/httpClient.ts` memanggil `isSecureUrl()` sebelum `fetch`. URL `http://` non-lokal ditolak dengan `ApiError` berkode `INSECURE_TRANSPORT` tanpa retry, sehingga token Bearer tidak pernah terkirim tanpa TLS. HTTP hanya diizinkan untuk `localhost`/emulator (`10.0.2.2`, `10.0.3.2`).
+- **Redaksi log diperluas:** `Authorization`, `Cookie`, header yang mengandung `token`/`secret`, serta `X-Api-Key` disamarkan menjadi `[REDACTED]`.
+- **Sanitasi tautan eksternal:** `utils/urlSafety.ts` hanya mengizinkan `http/https` dan menolak `javascript:`/`data:`/`file:` serta URL berkredensial.
+- Bukti pengujian: `__tests__/api/httpClient.test.ts` (TC-API-06/08), `__tests__/security/securityAudit.test.ts`, dan audit interaktif pada Lab T4.

@@ -11,6 +11,7 @@ import {
 import { RefreshTokenResponseDTO } from '../../types/api/dto';
 import { parseAuthTokenDTO, safeJsonParse } from '../../types/api/parsers';
 import { TokenStorage } from '../auth/tokenStorage';
+import { isSecureUrl } from '../../utils/urlSafety';
 import { API_ENDPOINTS } from './endpoints';
 import { executeMockApiRequest } from './mockApiAdapter';
 
@@ -61,11 +62,18 @@ export const subscribeApiRequestLogs = (listener: LogListener): (() => void) => 
   };
 };
 
-const sanitizeHeadersForLog = (headers: Record<string, string>): Record<string, string> => {
+export const sanitizeHeadersForLog = (headers: Record<string, string>): Record<string, string> => {
   const sanitized: Record<string, string> = {};
   Object.entries(headers).forEach(([k, v]) => {
     const lower = k.toLowerCase();
-    if (lower === 'authorization' || lower === 'cookie' || lower.includes('token') || lower.includes('secret')) {
+    if (
+      lower === 'authorization' ||
+      lower === 'cookie' ||
+      lower.includes('token') ||
+      lower.includes('secret') ||
+      lower.includes('api-key') ||
+      lower.includes('apikey')
+    ) {
       sanitized[k] = '[REDACTED]';
     } else {
       sanitized[k] = v;
@@ -101,6 +109,17 @@ const executeRemoteFetch = async <T>(params: {
 }): Promise<ApiResponse<T>> => {
   const startedAt = Date.now();
   const url = `${ENV.API_BASE_URL}${params.endpoint.startsWith('/') ? '' : '/'}${params.endpoint}`;
+
+  if (!isSecureUrl(url)) {
+    throw new ApiError({
+      message:
+        'Transport tidak aman: mode remote mewajibkan HTTPS (atau HTTP localhost untuk pengembangan). Permintaan dibatalkan sebelum data sensitif dikirim.',
+      statusCode: 0,
+      code: 'INSECURE_TRANSPORT',
+      retryable: false,
+    });
+  }
+
   const controller = new AbortController();
   const timeoutHandle = setTimeout(() => controller.abort(), params.timeoutMs);
 

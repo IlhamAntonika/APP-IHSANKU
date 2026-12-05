@@ -7,6 +7,7 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export type ApiErrorCode =
   | 'NETWORK_ERROR'
   | 'TIMEOUT'
+  | 'INSECURE_TRANSPORT'
   | 'BAD_REQUEST'
   | 'UNAUTHORIZED'
   | 'FORBIDDEN'

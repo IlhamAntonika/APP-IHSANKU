@@ -1,5 +1,5 @@
 # IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri
-**Tugas Besar Mata Kuliah Pemrograman Mobile — Tahap 3: Development (API, LBS, Sensor, dan Komunikasi)**  
+**Tugas Besar Mata Kuliah Pemrograman Mobile — Tahap 4: Testing dan Profiling**  
 **Program Studi S-1 Informatika — Fakultas Teknik — Universitas Muhammadiyah Malang (UMM)**
 
 ### Tim Pengembang (Kelompok Tim Abu)
@@ -13,74 +13,72 @@
 
 ---
 
-## 1. Ringkasan Pengembangan Tahap 2 → Tahap 3
-Project **APP-IHSANKU-TAHAP-3** merupakan kelanjutan langsung dari **APP-IHSANKU-Tahap-2** dengan mempertahankan 100% identitas visual Emerald Green (`#065F46`), seluruh 5 role (**Ustadz, Musyrif, Wali Santri, Pimpinan, Santri**), 36 screen Tahap 2, *Interactive Onboarding*, dan banner 7 kondisi offline, lalu memperluasnya dengan implementasi nyata 5 checklist wajib Tahap 3:
+## 1. Ringkasan Pengembangan Tahap 3 → Tahap 4
 
-1. **Repository Git & Kebersihan Project:** `.gitignore`, `.env.example`, pembersihan `.DS_Store`/`.expo/`, dan 9 dokumen teknis Tahap 3.
-2. **REST API Client & JWT/OAuth:** Arsitektur terpusat (`config/env.ts`, `types/api/*`, `services/api/*`, `services/auth/*`, `services/repositories/*`), DTO strict TypeScript + JSON runtime parser, penyimpanan JWT aman via `expo-secure-store`, *automatic Bearer injection*, *single-flight HTTP 401 refresh*, RBAC route guard, serta arsitektur OAuth 2.0 + PKCE (`expo-auth-session` + `expo-crypto`).
-3. **Async & Offline-First Handling:** Deteksi jaringan nyata via `expo-network`, antrean sinkronisasi persisten di `AsyncStorage` (`SyncQueueManager`), `X-Idempotency-Key`, *request timeout* (`AbortController`), *retry + exponential backoff*, penanganan HTTP `400/401/403/404/408/409/429/500`, serta integrasi penuh dengan `OfflineSyncBanner`.
-4. **LBS & Sensor Perangkat:** Pengambilan koordinat GPS nyata (`expo-location`) untuk patroli asrama Musyrif (`app/(musyrif)/patrol-lbs.tsx`), lampiran lokasi pendukung perizinan (`permission-request.tsx`), dan jarak referensi lokasi pesantren (`identity-card.tsx`), serta pembacaan real-time `Accelerometer` & `Gyroscope` (`expo-sensors`) dengan auto-cleanup.
-5. **Telephony, Notifikasi & App Lifecycle:** Komunikasi Telepon & SMS via `Linking` pada halaman kontak pembimbing, UKS, detail santri, dan kartu santri; `expo-notifications` (local notification teruji + deep-link navigasi + arsitektur Expo Push Token); serta pengelolaan `AppState` (`active`, `background`, `inactive`) yang menyimpan data, menghentikan sensor, dan melanjutkan sinkronisasi saat resume.
+Project **APP-IHSANKU-TAHAP-4** merupakan kelanjutan langsung dari **APP-IHSANKU-TAHAP-3** dengan mempertahankan 100% identitas visual Emerald Green (`#065F46`), 5 role pengguna (**Ustadz, Musyrif, Wali Santri, Pimpinan, Santri**), 36+ screen, *Interactive Onboarding*, 7 kondisi offline, REST API Client + JWT/OAuth PKCE, LBS & sensor, telephony, notifikasi, dan lifecycle. Tahap 4 berfokus pada **mutu perangkat lunak** melalui 5 checklist wajib:
+
+1. **Test Case dan Hasil Uji:** 22 suite Jest + jest-expo dengan **129 test otomatis yang seluruhnya lulus** mencakup unit, integrasi API, UI/component, async, keamanan, dan aksesibilitas. Hasil eksekusi tersimpan di `docs/evidence/`.
+2. **Bug/Perbaikan Tercatat:** 7 bug nyata ditemukan, diperbaiki, dan diverifikasi (detail pada `docs/BUG_TRACKER_TAHAP_4.md` dan Lab T4).
+3. **API/UI/Async Testing:** Pengujian REST API (mock & remote fetch), retry/backoff, timeout `AbortController`, auto-refresh 401 single-flight, antrean offline + idempotency + konflik 409, pengujian komponen dengan React Native Testing Library, serta pengujian async dengan fake timers.
+4. **Profiling Report:** Instrumentasi `services/performance/performanceMonitor.ts` (frame rate, React Profiler, task CPU, heap JS) + dashboard interaktif `Lab T4` + panduan Android Studio Profiler/adb `gfxinfo`/`batterystats`; laporan pada `docs/PROFILING_REPORT_TAHAP_4.md`.
+5. **Validasi Keamanan dan Aksesibilitas:** Audit keamanan otomatis (HTTPS enforcement, redaksi token, sanitasi URL, validasi input, pemisahan SecureStore/AsyncStorage) dan audit aksesibilitas WCAG 2.1 (kontras terukur, target sentuh ≥44/48 dp, role/label/state), dengan perbaikan nyata pada komponen UI.
+
+### Perubahan Utama Tahap 4
+- **Infrastruktur pengujian:** `jest-expo`, `jest` 30, `@testing-library/react-native` 14, `test-renderer`, konfigurasi coverage & evidence.
+- **Halaman baru:** `app/(shared)/tahap4-lab.tsx` — pusat pengujian & profiling interaktif.
+- **Service baru:** `services/performance/performanceMonitor.ts`, `services/security/securityAudit.ts`, `services/accessibility/accessibilityAudit.ts`, `utils/urlSafety.ts`.
+- **Hardening:** penolakan transport HTTP non-lokal pada mode remote, redaksi `X-Api-Key`, perbaikan target sentuh header/chip, penambahan role/label/state aksesibilitas.
+- **Dependency baru:** `expo-battery` untuk pembacaan status baterai nyata pada Lab T4.
 
 ---
 
-## 2. Struktur Direktori Terbaru (`APP-IHSANKU-TAHAP-3`)
+## 2. Struktur Direktori Terbaru (`APP-IHSANKU-TAHAP-4`)
 
 ```text
-APP-IHSANKU-TAHAP-3/
+APP-IHSANKU-TAHAP-4/
 ├── .gitignore
 ├── .env.example
 ├── app.json
 ├── package.json
 ├── tsconfig.json
-├── config/
-│   └── env.ts                                # Konfigurasi Base URL, timeout, OAuth, EAS & referensi pesantren
-├── types/
-│   └── api/
-│       ├── common.ts                         # HttpMethod, ApiResponse<T>, ApiError, ApiRequestLog
-│       ├── dto.ts                            # Kontrak DTO strict untuk seluruh entitas IHSANKU
-│       └── parsers.ts                        # Validator runtime JSON & mapper DTO <-> Domain Model
+├── jest.setup.ts                              # Mock modul native Expo untuk pengujian
+├── __tests__/                                 # 22 suite / 129 test otomatis
+│   ├── api/                                   # httpClient, mockApiAdapter, parsers, common
+│   ├── auth/                                  # authService, tokenStorage
+│   ├── offline/                               # syncQueueManager, networkMonitor
+│   ├── device/                                # locationService, sensorService
+│   ├── communication/                         # telephonyService, notificationService
+│   ├── lifecycle/                             # lifecycleService
+│   ├── repositories/                          # ihsankuRepository
+│   ├── performance/                           # performanceMonitor
+│   ├── security/                              # securityAudit
+│   ├── accessibility/                         # accessibilityAudit
+│   ├── components/                            # AppForms, StatusBadge (UI + a11y)
+│   ├── services/                              # storageService
+│   └── utils/                                 # formatters, urlSafety
+├── config/env.ts
+├── types/api/                                 # common, dto, parsers
 ├── services/
-│   ├── storageService.ts                     # Wrapper AsyncStorage (data non-sensitif)
-│   ├── api/
-│   │   ├── endpoints.ts                      # Registry endpoint REST API terpusat
-│   │   ├── httpClient.ts                     # Centralized HTTP client (fetch, timeout, retry, 401 refresh, log masking)
-│   │   └── mockApiAdapter.ts                 # Mock API Adapter JSON realistis & simulasi error HTTP
-│   ├── auth/
-│   │   ├── tokenStorage.ts                   # Penyimpanan token JWT aman via expo-secure-store
-│   │   ├── authService.ts                    # Login, Refresh, Restore Session, Logout, RBAC guard
-│   │   └── oauthService.ts                   # Arsitektur OAuth 2.0 Authorization Code + PKCE
-│   ├── repositories/
-│   │   └── ihsankuRepository.ts              # Repository data lintas 5 role IHSANKU
-│   ├── offline/
-│   │   ├── networkMonitor.ts                 # Deteksi koneksi nyata via expo-network
-│   │   └── syncQueueManager.ts               # Antrean sinkronisasi persisten + idempotency + resolusi konflik
-│   ├── device/
-│   │   ├── locationService.ts                # expo-location (izin, GPS aktif, koordinat, Haversine)
-│   │   └── sensorService.ts                  # expo-sensors (Accelerometer & Gyroscope + auto-cleanup)
-│   ├── communication/
-│   │   ├── telephonyService.ts               # Validasi nomor & Linking tel:/sms:
-│   │   └── notificationService.ts            # expo-notifications (local notif, deep-link, arsitektur push token)
-│   └── lifecycle/
-│       └── lifecycleService.ts               # AppState listener (active/background/inactive)
+│   ├── api/                                   # endpoints, httpClient (+HTTPS guard), mockApiAdapter
+│   ├── auth/                                  # tokenStorage, authService, oauthService
+│   ├── repositories/                          # ihsankuRepository
+│   ├── offline/                               # networkMonitor, syncQueueManager
+│   ├── device/                                # locationService, sensorService
+│   ├── communication/                         # telephonyService, notificationService
+│   ├── lifecycle/                             # lifecycleService
+│   ├── performance/                           # performanceMonitor.ts (Baru Tahap 4)
+│   ├── security/                              # securityAudit.ts (Baru Tahap 4)
+│   └── accessibility/                         # accessibilityAudit.ts (Baru Tahap 4)
 ├── app/
-│   ├── _layout.tsx                           # Root layout, RBAC route guard & notification tap deep-link
-│   ├── index.tsx                             # Splash screen & pemulihan sesi SecureStore
-│   ├── (auth)/                               # Login (JWT/OAuth) & Forgot Password
-│   ├── (ustadz)/                             # 9 screen Ustadz (Tahap 2 dipertahankan)
-│   ├── (musyrif)/                            # 7 screen Musyrif + patrol-lbs.tsx (Baru Tahap 3)
-│   ├── (wali)/                               # 10 screen Wali (Telephony & Notifications terintegrasi)
-│   ├── (pimpinan)/                           # 7 screen Pimpinan (Tahap 2 dipertahankan)
-│   ├── (santri)/                             # 4 screen Santri (LBS & Telephony terintegrasi)
-│   └── (shared)/
-│       └── tahap3-lab.tsx                    # Pusat demonstrasi & pengujian 8 modul Tahap 3
-├── components/                               # AppHeader (+ tombol Lab T3), OfflineSyncBanner, RoleBottomNav, dll.
-├── constants/                                # Palet warna Emerald Green, spacing, typography
-├── context/
-│   └── AppContext.tsx                        # State terpusat terintegrasi API, Auth, Offline, Notif & Lifecycle
-├── data/
-│   └── mockData.ts                           # Entitas domain & data awal 5 role
-└── docs/                                     # Dokumentasi Tahap 2 + 9 dokumen teknis Tahap 3
+│   ├── (shared)/tahap3-lab.tsx                # Lab Tahap 3 (dipertahankan)
+│   ├── (shared)/tahap4-lab.tsx                # Lab Tahap 4 (Baru: testing & profiling)
+│   └── ... (seluruh 36+ screen 5 role dipertahankan)
+├── components/                                # AppHeader (+ Lab T4), OfflineSyncBanner, dll.
+├── constants/tahap4Data.ts                    # Snapshot hasil uji, bug, ambang profiling
+├── context/AppContext.tsx
+├── data/mockData.ts
+├── docs/                                      # Dokumentasi Tahap 2–4
+└── docs/evidence/                             # Log Jest, hasil JSON, coverage, ringkasan
 ```
 
 ---
@@ -89,37 +87,60 @@ APP-IHSANKU-TAHAP-3/
 
 1. **Masuk ke direktori project dan instal dependency:**
    ```bash
-   cd APP-IHSANKU-TAHAP-3
+   cd APP-IHSANKU-TAHAP-4
    npm install
-   npx expo install expo-secure-store expo-network expo-location expo-sensors expo-notifications expo-auth-session expo-crypto expo-web-browser
    ```
 2. **Salin template environment variable:**
    ```bash
    cp .env.example .env
    ```
-   Secara default `EXPO_PUBLIC_API_MODE=mock` aktif sehingga seluruh endpoint dapat langsung diuji tanpa server eksternal. Ubah ke `remote` dan atur `EXPO_PUBLIC_API_BASE_URL` saat menghubungkan ke backend produksi.
-3. **Verifikasi kesehatan project dan TypeScript:**
+   Default `EXPO_PUBLIC_API_MODE=mock` sehingga seluruh endpoint dapat diuji tanpa server eksternal.
+3. **Verifikasi TypeScript & menjalankan pengujian:**
    ```bash
-   npx expo-doctor
    npm run typecheck
+   npm test                 # 129 test, 22 suite
+   npm run test:coverage    # + laporan coverage di docs/evidence/coverage
+   npm run test:ci          # + docs/evidence/jest-results.json
    ```
 4. **Jalankan Expo Development Server:**
    ```bash
    npx expo start
    ```
-5. **Pengujian:**
-   - Buka aplikasi menggunakan **Expo Go** di perangkat fisik Android/iOS untuk menguji GPS nyata, Accelerometer/Gyroscope, Dialer/SMS, Local Notification, dan `AppState`.
-   - Ketuk tombol **`Lab T3`** pada *App Header* di halaman mana pun untuk membuka halaman pengujian terpadu 8 fitur Tahap 3 (`app/(shared)/tahap3-lab.tsx`).
+5. **Pengujian di perangkat:**
+   - Buka aplikasi via **Expo Go** pada perangkat fisik Android/iOS.
+   - Ketuk **`Lab T4`** pada App Header (atau menu Lab Tahap 4 di dashboard Musyrif) untuk:
+     - melihat ringkasan hasil test otomatis & coverage;
+     - sampling frame rate, React Profiler, task CPU, heap, dan status baterai;
+     - menjalankan audit keamanan & aksesibilitas secara langsung;
+     - membaca daftar bug/perbaikan serta panduan profiling perangkat.
+   - Lab Tahap 3 tetap dapat dibuka melalui tombol di dalam Lab T4.
 
 ---
 
-## 4. Daftar Dokumentasi Teknis Tahap 3
-- [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md)
-- [`docs/AUTHENTICATION.md`](docs/AUTHENTICATION.md)
-- [`docs/OFFLINE_SYNC.md`](docs/OFFLINE_SYNC.md)
-- [`docs/LBS_SENSOR.md`](docs/LBS_SENSOR.md)
-- [`docs/TELEPHONY_NOTIFICATION.md`](docs/TELEPHONY_NOTIFICATION.md)
-- [`docs/APP_LIFECYCLE.md`](docs/APP_LIFECYCLE.md)
-- [`docs/CHANGELOG_TAHAP_3.md`](docs/CHANGELOG_TAHAP_3.md)
-- [`docs/TESTING_TAHAP_3.md`](docs/TESTING_TAHAP_3.md)
-- [`docs/TEAM_CONTRIBUTION.md`](docs/TEAM_CONTRIBUTION.md) *(termasuk 5 jawaban siap salin untuk Draft Editor Tahap 3)*
+## 4. Daftar Dokumentasi Tahap 4
+- [`docs/DOKUMENTASI_SINGKAT_TAHAP_4.md`](docs/DOKUMENTASI_SINGKAT_TAHAP_4.md) — **ringkasan singkat implementasi & hasil pengujian**
+- [`docs/TEST_PLAN_TAHAP_4.md`](docs/TEST_PLAN_TAHAP_4.md) — rencana & matriks test case
+- [`docs/TESTING_TAHAP_4.md`](docs/TESTING_TAHAP_4.md) — laporan eksekusi & bukti
+- [`docs/BUG_TRACKER_TAHAP_4.md`](docs/BUG_TRACKER_TAHAP_4.md) — bug, akar masalah, perbaikan, verifikasi
+- [`docs/PROFILING_REPORT_TAHAP_4.md`](docs/PROFILING_REPORT_TAHAP_4.md) — profiling CPU, memori, baterai, frame rate
+- [`docs/SECURITY_ACCESSIBILITY.md`](docs/SECURITY_ACCESSIBILITY.md) — validasi keamanan & aksesibilitas
+- [`docs/CHANGELOG_TAHAP_4.md`](docs/CHANGELOG_TAHAP_4.md) — perubahan Tahap 3 → Tahap 4
+- [`docs/TEAM_CONTRIBUTION.md`](docs/TEAM_CONTRIBUTION.md) — kontribusi tim + **5 jawaban siap salin Draft Editor Tahap 4**
+- [`docs/evidence/`](docs/evidence/) — log Jest, hasil JSON, coverage, ringkasan pengujian
+
+Dokumentasi Tahap 2–3 sebelumnya tetap dipertahankan pada folder `docs/`.
+
+---
+
+## 5. Hasil Pengujian Ringkas (per 3 Desember 2026)
+| Metrik | Hasil |
+| :--- | :--- |
+| Test suite | **22 / 22 lulus** |
+| Test otomatis | **129 / 129 lulus (100%)** |
+| Statement coverage | **66,17%** |
+| Line coverage | **66,75%** |
+| Function coverage | **55,33%** |
+| Branch coverage | **51,94%** |
+| `tsc --noEmit` | **0 error** |
+| Audit keamanan | **8 kontrol lulus, skor 100/100** (mode mock) |
+| Audit aksesibilitas | **14 pemeriksaan otomatis lulus, skor 100/100** |

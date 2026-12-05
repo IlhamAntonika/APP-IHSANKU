@@ -1,84 +1,119 @@
-# KONTRIBUSI TIM & JAWABAN DRAFT EDITOR — IHSANKU TAHAP 3
+# KONTRIBUSI TIM & JAWABAN DRAFT EDITOR — IHSANKU TAHAP 4
 
-> **Catatan Transparansi:** Pembagian kontribusi di bawah ini merupakan **rancangan pembagian tugas dan tanggung jawab teknis** anggota Kelompok Tim Abu untuk pengerjaan Tahap 3, bukan bukti bahwa setiap anggota telah melakukan commit pada repository Git remote.
+> **Catatan transparansi:** pembagian di bawah merupakan rancangan tanggung jawab teknis Kelompok Tim Abu untuk Tahap 4 (Testing dan Profiling), bukan catatan riwayat commit remote.
 
-## 1. Rancangan Pembagian Tugas Anggota (Kelompok Tim Abu)
+## 1. Rancangan Pembagian Tugas Tahap 4
 
-| No | Nama Mahasiswa | NIM | Tanggung Jawab Teknis Tahap 3 |
+| No | Nama Mahasiswa | NIM | Tanggung Jawab Teknis Tahap 4 |
 | :---: | :--- | :---: | :--- |
-| 1 | **Ilham Antonika Wijaya** *(Ketua)* | `202410370110452` | Arsitektur utama Tahap 3, integrasi `context/AppContext.tsx`, REST API Client (`services/api/httpClient.ts`, `endpoints.ts`, `mockApiAdapter.ts`), `config/env.ts`, konfigurasi `app.json`/`package.json`, koordinasi integrasi Git. |
-| 2 | **Muhammad Fayyad Hudzaqi** | `202410370110450` | DTO strict & runtime JSON parser (`types/api/dto.ts`, `parsers.ts`), autentikasi JWT & `expo-secure-store` (`services/auth/tokenStorage.ts`, `authService.ts`), arsitektur OAuth 2.0 PKCE (`oauthService.ts`), RBAC guard (`app/_layout.tsx`), serta `docs/API_DOCUMENTATION.md` & `docs/AUTHENTICATION.md`. |
-| 3 | **Abu Bakar Hadun** | `202410370110477` | Pemrosesan asinkron & Offline-First: `services/offline/networkMonitor.ts` (`expo-network`), `syncQueueManager.ts` (antrean persisten, idempotency, retry, konflik 409), peningkatan `components/common/OfflineSyncBanner.tsx`, serta `docs/OFFLINE_SYNC.md`. |
-| 4 | **Abid Abdullah Ghani** | `202410370110485` | Integrasi LBS & Sensor Perangkat: `services/device/locationService.ts` (`expo-location`), `sensorService.ts` (`expo-sensors`), halaman baru `app/(musyrif)/patrol-lbs.tsx`, integrasi GPS pada `permission-request.tsx` & `identity-card.tsx`, serta `docs/LBS_SENSOR.md`. |
-| 5 | **Rifat Akmal Setianto** | `202410370110494` | Komunikasi, Lifecycle & Pengujian: `services/communication/telephonyService.ts` (`Linking`), `notificationService.ts` (`expo-notifications`), `services/lifecycle/lifecycleService.ts` (`AppState`), integrasi kontak/UKS/notifikasi, halaman `app/(shared)/tahap3-lab.tsx`, serta `docs/TELEPHONY_NOTIFICATION.md`, `docs/APP_LIFECYCLE.md`, & `docs/TESTING_TAHAP_3.md`. |
+| 1 | **Ilham Antonika Wijaya** *(Ketua)* | `202410370110452` | Koordinasi pengujian & integrasi; konfigurasi Jest/jest-expo/RNTL, scripts `test`, `test:coverage`, `test:ci`; pengujian API client (`__tests__/api/httpClient.test.ts`, `mockApiAdapter.test.ts`); hardening HTTPS `httpClient.ts`; verifikasi typecheck; penyusunan `TESTING_TAHAP_4.md`. |
+| 2 | **Muhammad Fayyad Hudzaqi** | `202410370110450` | Pengujian autentikasi & DTO (`__tests__/auth/*`, `__tests__/api/parsers.test.ts`), audit keamanan (`services/security/securityAudit.ts`, `utils/urlSafety.ts`), pengujian keamanan & RBAC, penyusunan `SECURITY_ACCESSIBILITY.md` bagian keamanan. |
+| 3 | **Abu Bakar Hadun** | `202410370110477` | Pengujian async/offline (`__tests__/offline/syncQueueManager.test.ts`, `networkMonitor.test.ts`, `__tests__/services/storageService.test.ts`), pengujian retry/timeout/backoff, penyusunan matriks test async pada `TEST_PLAN_TAHAP_4.md`. |
+| 4 | **Abid Abdullah Ghani** | `202410370110485` | Pengujian LBS/sensor (`__tests__/device/*`), pengujian telephony & notifikasi (`__tests__/communication/*`), checklist manual GPS/sensor/dialer pada perangkat, kontribusi profil baterai & memori di `PROFILING_REPORT_TAHAP_4.md`. |
+| 5 | **Rifat Akmal Setianto** | `202410370110494` | Instrumentasi performa (`services/performance/performanceMonitor.ts`), halaman `app/(shared)/tahap4-lab.tsx`, audit aksesibilitas (`services/accessibility/accessibilityAudit.ts`), pengujian UI `__tests__/components/*`, penyusunan `TESTING_TAHAP_4.md`, `BUG_TRACKER_TAHAP_4.md`, dan `PROFILING_REPORT_TAHAP_4.md`. |
+
+*(Pembagian ini adalah rancangan kerja kelompok; riwayat commit dikelola melalui Git dengan Conventional Commits.)*
 
 ---
 
-## 2. Jawaban 5 Soal Draft Editor Tahap 3 (Siap Salin)
+## 2. Jawaban 5 Soal Draft Editor Tahap 4 (Siap Salin)
 
-### SOAL 1 — Endpoint, DTO, parsing JSON, dan token authentication apa yang digunakan?
+### SOAL 1 — Apa saja test case yang dijalankan dan bagaimana hasilnya?
 
-Aplikasi mobile **IHSANKU** mengimplementasikan arsitektur REST API client terpusat (`services/api/httpClient.ts`, `services/api/endpoints.ts`, dan `services/repositories/ihsankuRepository.ts`) dengan *base URL* terkonfigurasi melalui environment variable `EXPO_PUBLIC_API_BASE_URL` di `config/env.ts`. Seluruh komunikasi data dari lima peran pengguna (**Ustadz, Musyrif, Wali Santri, Pimpinan Pesantren, dan Santri**) melewati satu layer API client dan repository yang sama. Karena backend server produksi pesantren belum di-deploy secara terpisah, aplikasi dilengkapi **Mock API Adapter** (`services/api/mockApiAdapter.ts`) yang menggunakan kontrak JSON dan interface yang identik dengan REST API asli, sehingga pergantian ke server backend produksi cukup dilakukan dengan mengubah `EXPO_PUBLIC_API_MODE` dari `mock` ke `remote` tanpa mengubah antarmuka UI.
+Pengujian Tahap 4 pada aplikasi **IHSANKU** menggunakan **Jest 30 + jest-expo 58 + React Native Testing Library 14** dengan **22 suite dan 129 test otomatis**, serta matriks test case manual untuk perangkat fisik. Test case otomatis dikelompokkan menjadi:
 
-**Endpoint dan Metode HTTP yang Diimplementasikan:**
-- **Autentikasi:** `POST /api/v1/auth/login`, `POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout`, dan `POST /api/v1/auth/oauth/exchange`.
-- **Ustadz:** `GET /api/v1/students`, `POST /api/v1/attendances/batch`, `POST /api/v1/grades`, dan `POST /api/v1/tahfidz`.
-- **Musyrif:** `POST /api/v1/violations`, `POST /api/v1/permissions`, `PATCH /api/v1/permissions/:id/status`, dan `POST /api/v1/musyrif/patrol-logs`.
-- **Wali Santri:** `GET /api/v1/health-records`, `GET /api/v1/payments`, `POST /api/v1/payments/:id/pay`, serta pengelolaan notifikasi.
-- **Pimpinan:** `GET /api/v1/reports/executive` dan `GET /api/v1/bootstrap`.
-- **Santri:** `GET /api/v1/santri/:id/identity`, `GET /api/v1/santri/:id/library`, dan `GET /api/v1/santri/:id/cashless`.
+1. **Unit test:** parser DTO & validasi JSON (`types/api/parsers.ts`), pemetaan status HTTP & `ApiError`, formatter Rupiah/masking, sanitasi URL, perhitungan jarak Haversine, klasifikasi gerakan sensor, ringkasan frame rate/CPU/heap, serta rasio kontras WCAG.
+2. **Integration/API test:** `httpClient` mode mock & remote (`fetch` di-mock), retry exponential backoff pada HTTP 500, timeout `AbortController`, auto-refresh 401 *single-flight*, idempotency key pada POST, konflik HTTP 409, proteksi Bearer token, login mock, dan penolakan transport HTTP non-lokal.
+3. **Async/offline test:** antrean `SyncQueueManager` (persistensi AsyncStorage, status `synced/failed/conflict`, `retryCount`), deteksi jaringan `expo-network`, serta pengujian async menggunakan fake timers (`advanceTimersByTimeAsync`).
+4. **UI/component test:** `AppButton` (press/disabled), `SegmentedTabs` (state selected), `AppInput` (onChangeText & error), `StatusBadge` (label + ikon untuk 4 tone) dengan query role/label aksesibilitas.
+5. **Security & accessibility test:** 8 kontrol keamanan (HTTPS, redaksi header, sanitasi tautan, validasi telepon, pemisahan SecureStore/AsyncStorage) dan 14 pemeriksaan aksesibilitas otomatis (9 pasangan kontras WCAG + 5 target sentuh).
 
-**Struktur DTO dan Parsing JSON:**
-Seluruh payload didefinisikan secara strict tanpa penggunaan `any` pada `types/api/dto.ts` (`UserDTO`, `AuthTokenDTO`, `StudentDTO`, `AttendanceDTO`, `GradeDTO`, `TahfidzDTO`, `ViolationDTO`, `PermissionDTO`, `HealthRecordDTO`, `PaymentDTO`, `NotificationDTO`, `LibraryLoanDTO`, `CashlessTransactionDTO`, `PatrolLocationLogDTO`, dan `ExecutiveReportDTO`) yang dibungkus dalam `ApiResponse<T>`. Parsing dan validasi JSON runtime dijalankan melalui `safeJsonParse<T>()`, `parseUserDTO()`, `parseAuthTokenDTO()`, serta fungsi mapper `snake_case` → `camelCase` di `types/api/parsers.ts`.
+**Hasil eksekusi terakhir (3 Desember 2026):**
 
-**Token Authentication (JWT & Arsitektur OAuth 2.0 PKCE):**
-- Access token dan refresh token disimpan secara aman di **`expo-secure-store`** (`services/auth/tokenStorage.ts`), bukan di `AsyncStorage`.
-- Header `Authorization: Bearer <access_token>` disuntikkan otomatis oleh `httpClient.ts`. Apabila terjadi HTTP `401 Unauthorized`, interceptor melakukan *single-flight refresh token* ke `/api/v1/auth/refresh`; jika gagal atau pengguna menekan *Logout*, seluruh token dihapus dari `SecureStore` dan proteksi halaman RBAC pada `app/_layout.tsx` mengarahkan pengguna kembali ke `/(auth)/login`.
-- Arsitektur OAuth 2.0 (*Authorization Code Flow + PKCE S256*) disiapkan pada `services/auth/oauthService.ts` menggunakan `expo-auth-session` dan `expo-crypto`. Fitur OAuth hanya aktif jika kredensial `EXPO_PUBLIC_OAUTH_CLIENT_ID`, `EXPO_PUBLIC_OAUTH_DISCOVERY_ISSUER`, dan endpoint backend dikonfigurasi (tidak membuat login OAuth palsu).
+```text
+Test Suites: 22 passed, 22 total
+Tests:       129 passed, 129 total
+Snapshots:   0 total
+Time:        ±5,6 s
+```
 
----
+- `npm run typecheck` (`tsc --noEmit`, strict) → **0 error**.
+- Coverage: **66,17% statement**, **66,75% line**, **55,33% function**, **51,94% branch** (diukur pada folder `services/`, `components/`, `types/api/`, `utils/`, `config/`).
+- Audit keamanan otomatis → **100/100** (8/8 kontrol lulus pada mode mock).
+- Audit aksesibilitas otomatis → **100/100** (14/14 pemeriksaan lulus).
 
-### SOAL 2 — Bagaimana aplikasi menangani offline, timeout, retry, dan error HTTP?
-
-Aplikasi **IHSANKU** menerapkan arsitektur **Offline-First** yang mengembangkan fitur 7 kondisi jaringan Tahap 2 pada `context/AppContext.tsx` dan `components/common/OfflineSyncBanner.tsx`:
-1. **Deteksi Jaringan:** Menggunakan **`expo-network`** (`services/offline/networkMonitor.ts`) untuk memantau status koneksi nyata (`isConnected`, `isInternetReachable`, dan jenis jaringan), sekaligus mempertahankan panel uji 7 kondisi (`online`, `offline`, `saved_local`, `pending_sync`, `sync_success`, `sync_failed`, `conflict`).
-2. **Penyimpanan Lokal & Antrean Sinkronisasi:** Saat offline, data input langsung disimpan secara lokal ke `AsyncStorage` (`@ihsanku_cached_entities_v3` & `@ihsanku_sync_queue_v3`) melalui `SyncQueueManager` (`services/offline/syncQueueManager.ts`) dengan penanda `syncStatus: 'pending_local'` dan header unik **`X-Idempotency-Key`** untuk mencegah duplikasi data.
-3. **Timeout & Retry:** Setiap request pada `services/api/httpClient.ts` dibatasi timeout menggunakan `AbortController` (`EXPO_PUBLIC_API_TIMEOUT_MS`, default `12000 ms`). Retry otomatis dengan **Exponential Backoff + Jitter** (maksimum 3 percobaan) hanya dijalankan untuk error jaringan sementara, timeout, serta HTTP `408`, `429`, dan `500–504` pada operasi yang aman/idempotent.
-4. **Penanganan Error HTTP & Konflik:** Error dipetakan terpusat menjadi `ApiError` (`400` validasi tanpa retry, `401` auto-refresh token, `403`/`404` error akses/resource tanpa retry, `408`/`429`/`500` retryable lalu masuk status `sync_failed` jika tetap gagal, dan `409 Conflict` memicu status `conflict` pada `OfflineSyncBanner` agar pengguna memilih **Gunakan Data Lokal** atau **Gunakan Data Server**).
-5. **Sinkronisasi Otomatis:** Saat koneksi kembali online atau aplikasi kembali aktif dari background (`AppState`), `triggerManualSync()` memproses antrean secara berurutan dengan lock `isSyncingRef` agar tidak terjadi sinkronisasi ganda.
+Bukti lengkap tersimpan di `docs/evidence/jest-results.json`, `docs/evidence/TEST_RUN_LOG.txt`, `docs/evidence/COVERAGE_RUN_LOG.txt`, dan `docs/evidence/coverage/coverage-summary.json`. Test case manual perangkat (GPS, sensor, dialer/SMS, notifikasi, TalkBack, font scaling, ANR low-memory, baterai 30 menit) didokumentasikan pada `docs/TEST_PLAN_TAHAP_4.md` dan dijalankan melalui Lab T4.
 
 ---
 
-### SOAL 3 — Bagaimana proses asynchronous mencegah blocking dan ANR?
+### SOAL 2 — Bug, jank, freezing, memory leak, atau ANR apa yang ditemukan?
 
-Untuk menjaga *UI thread* dan *JS thread* tetap responsif serta mencegah *Application Not Responding* (ANR):
-1. **Operasi I/O Non-Blocking (`async/await`, `Promise`, `try/catch/finally`):** Seluruh pemanggilan REST API (`httpClient.ts`), baca/tulis token (`SecureStore`), cache & antrean offline (`AsyncStorage`), pengecekan jaringan (`expo-network`), dan GPS (`expo-location`) dieksekusi secara asinkron dengan blok `try/catch/finally` sehingga indikator *loading* selalu berakhir bersih tanpa *unhandled rejection*.
-2. **Umpan Balik UI Non-Blocking:** Selama proses berjalan (seperti login di `app/(auth)/login.tsx`, sinkronisasi di `OfflineSyncBanner.tsx`, atau pembacaan GPS di `patrol-lbs.tsx`), komponen menampilkan `ActivityIndicator` / status loading dan menonaktifkan tombol sementara agar mencegah klik berulang. Penyimpanan cache ke `AsyncStorage` di `AppContext.tsx` juga di-*debounce* (`400 ms`) sehingga tidak membebani main thread pada setiap perubahan state.
-3. **Throttling Sensor & Pembersihan Listener:** Pembacaan `Accelerometer` dan `Gyroscope` pada `services/device/sensorService.ts` dibatasi interval `300 ms` agar tidak memicu *re-render* berlebih. Seluruh listener (`AppState`, `expo-network`, `expo-notifications`, sensor, dan timer timeout `AbortController`) dibersihkan pada cleanup `useEffect` dan sensor dihentikan otomatis saat aplikasi berpindah ke `background`/`inactive` untuk mencegah *memory leak*.
+Tahap 4 menemukan **7 bug nyata**; seluruhnya diperbaiki dan diverifikasi ulang (detail pada `docs/BUG_TRACKER_TAHAP_4.md`):
 
----
+1. **BUG-T4-04 (Kritis, keamanan jaringan):** mode remote dapat mengirim header `Authorization: Bearer` melalui URL `http://` non-lokal karena base URL tidak divalidasi. **Perbaikan:** `utils/urlSafety.ts#isSecureUrl()` mewajibkan HTTPS (HTTP hanya untuk localhost/emulator), dan `httpClient` menolak request dengan `ApiError INSECURE_TRANSPORT` sebelum `fetch` serta tanpa retry.
+2. **BUG-T4-01 (Sedang, aksesibilitas):** tombol aksi `AppHeader` hanya 38 dp (< 48 dp design system). **Perbaikan:** `minHeight: TouchTarget.minSize` (48 dp).
+3. **BUG-T4-02 (Sedang, aksesibilitas):** chip simulasi error di Lab T3 tidak memiliki `accessibilityRole`, label, dan state `selected`, serta tingginya ±30 dp sehingga sulit dibaca pembaca layar dan ditekan. **Perbaikan:** role `button`, label dinamis, state selected, target 48 dp.
+4. **BUG-T4-03 (Rendah, aksesibilitas):** tautan “Bersihkan” log API hanya berupa teks 12 sp tanpa area sentuh minimum. **Perbaikan:** area sentuh 44×44 + role/label.
+5. **BUG-T4-05 (Rendah, keamanan logging):** logika redaksi header bersifat privat sehingga tidak dapat diaudit ulang. **Perbaikan:** fungsi diekspor dan kebijakan redaksi dipusatkan pada `SecurityAudit.redactSensitiveHeaders`.
+6. **BUG-T4-06 (Sedang, performa):** instrumen pengukuran FPS berpotensi mengukur jank buatan sendiri karena memperbarui progress setiap frame (`setState` per frame). **Perbaikan:** progress di-throttle maksimum tiap 500 ms, sampler tunggal, dan penghentian sampler sebelumnya agar tidak tumpang tindih.
+7. **BUG-T4-07 (Sedang, keamanan logging):** header `X-Api-Key` lolos dari redaksi karena pola hanya mencakup Authorization/Cookie/token/secret. **Perbaikan:** menambahkan pola `api-key`/`apikey`.
 
-### SOAL 4 — Bagaimana LBS, sensor, telephony, push notification, dan state lifecycle diintegrasikan?
-
-1. **LBS (`expo-location` — `services/device/locationService.ts`):** Memeriksa layanan GPS aktif, meminta izin lokasi foreground, mengambil koordinat `latitude`, `longitude`, dan `accuracy` nyata (tanpa koordinat palsu), serta menghitung jarak Haversine ke titik referensi pesantren. Terintegrasi pada patroli asrama Musyrif (`app/(musyrif)/patrol-lbs.tsx`), lampiran lokasi pendukung opsional pada pengajuan izin (`app/(musyrif)/permission-request.tsx`, ditegaskan bukan bukti otomatis keluar/kembali), dan informasi lokasi pesantren di `app/(santri)/identity-card.tsx`.
-2. **Sensor (`expo-sensors` — `services/device/sensorService.ts`):** Memeriksa ketersediaan `Accelerometer` dan `Gyroscope`, membaca sumbu `X, Y, Z` & magnitudo secara *real-time* untuk klasifikasi aktivitas patroli pada `patrol-lbs.tsx` dan `tahap3-lab.tsx`, serta otomatis berhenti saat komponen dilepas atau aplikasi ke background.
-3. **Telephony (`Linking` — `services/communication/telephonyService.ts`):** Memvalidasi nomor telepon dan membuka dialer (`tel:`) atau SMS (`sms:`) dengan pemeriksaan `canOpenURL()`. Terintegrasi pada `app/(wali)/child-profile.tsx` (kontak Ustadz, Musyrif, Pesantren), `app/(wali)/health.tsx` (Call Center UKS 24 Jam), `app/(musyrif)/student-detail.tsx` (Wali Santri), dan `app/(santri)/identity-card.tsx`.
-4. **Notifikasi (`expo-notifications` — `services/communication/notificationService.ts`):** Mengelola izin notifikasi, channel Android, *Local Notification* otomatis saat ada setoran tahfidz/pelanggaran/izin/pembayaran baru, tombol uji pada `app/(wali)/notifications.tsx`, dan listener navigasi di `app/_layout.tsx` saat notifikasi diketuk. Arsitektur `getExpoPushTokenAsync` disiapkan untuk remote push apabila `EXPO_PUBLIC_EAS_PROJECT_ID`, server pengirim, dan development build tersedia.
-5. **App Lifecycle (`AppState` — `services/lifecycle/lifecycleService.ts`):** Terintegrasi pada `AppContext.tsx` untuk menangani transisi `active`, `background`, dan `inactive`: menyimpan state ke `AsyncStorage` dan menghentikan sensor saat background, serta mengecek jaringan, memverifikasi token, dan melanjutkan sinkronisasi antrean saat aplikasi kembali `active`.
+**Jank/freezing/ANR:** tidak ditemukan ANR pada jalur otomatis maupun crash. Seluruh I/O (REST API, AsyncStorage, SecureStore, GPS, sensor) berjalan asinkron dengan `try/catch/finally`, dan tombol dinonaktifkan saat loading. **Memory leak:** tidak ditemukan indikasi kebocoran; listener sensor, `AppState`, `expo-network`, notifikasi, dan timer dibersihkan pada cleanup `useEffect`, serta sensor dihentikan saat aplikasi masuk background/inactive. **Jank:** titik risiko utama adalah re-render konteks global ketika log API berubah dan render daftar panjang berbasis `ScrollView`; mitigasi & rekomendasi optimasi (FlatList, `React.memo`, pemecahan context) dicatat pada `docs/PROFILING_REPORT_TAHAP_4.md`.
 
 ---
 
-### SOAL 5 — Apa kontribusi setiap anggota dan bagaimana source code dikelola?
+### SOAL 3 — Bagaimana hasil API, UI, asynchronous, dan accessibility testing dibuktikan?
 
-**Rancangan Pembagian Kontribusi (Kelompok Tim Abu):**
-- **Ilham Antonika Wijaya (202410370110452 — Ketua):** Arsitektur Tahap 3, `AppContext.tsx`, REST API Client (`httpClient.ts`, `endpoints.ts`, `mockApiAdapter.ts`), konfigurasi `env.ts`/`app.json`/`package.json`, dan integrasi branch Git.
-- **Muhammad Fayyad Hudzaqi (202410370110450):** DTO strict & JSON parser (`types/api/*`), autentikasi JWT & `expo-secure-store` (`tokenStorage.ts`, `authService.ts`), arsitektur OAuth 2.0 PKCE (`oauthService.ts`), RBAC route guard, serta dokumentasi API & Autentikasi.
-- **Abu Bakar Hadun (202410370110477):** Modul Offline-First & Async (`networkMonitor.ts`, `syncQueueManager.ts`), kebijakan timeout/retry/idempotency, peningkatan `OfflineSyncBanner.tsx`, serta dokumentasi `OFFLINE_SYNC.md`.
-- **Abid Abdullah Ghani (202410370110485):** Modul LBS & Sensor (`locationService.ts`, `sensorService.ts`), layar `patrol-lbs.tsx`, integrasi lokasi pada `permission-request.tsx` & `identity-card.tsx`, serta dokumentasi `LBS_SENSOR.md`.
-- **Rifat Akmal Setianto (202410370110494):** Modul Telephony (`telephonyService.ts`), Notifikasi (`notificationService.ts`), Lifecycle (`lifecycleService.ts`), integrasi kontak/UKS/notifikasi, layar pengujian `tahap3-lab.tsx`, serta dokumentasi komunikasi, lifecycle, dan pengujian.
-*(Catatan: Pembagian di atas adalah rancangan pembagian kerja kelompok, bukan catatan riwayat commit Git yang belum terjadi.)*
+**API testing:** dibuktikan dengan 3 lapis pengujian pada `__tests__/api/` dan `__tests__/auth/`:
+- Mode **mock** menguji kontrak endpoint nyata melalui `Mock API Adapter` (login JWT mock, daftar santri, proteksi Bearer, idempotency, simulasi 401 sekali pakai, HTTP 500).
+- Mode **remote** memakai `fetch` yang di-mock untuk membuktikan injeksi header `Authorization`, pemetaan `data`, retry backoff 500→200, single-flight refresh 401, timeout `AbortController`, serta penolakan `INSECURE_TRANSPORT` tanpa memanggil `fetch`.
+- Log request diuji tidak membocorkan token (`Authorization`, `Cookie`, `X-Api-Key` = `[REDACTED]`).
 
-**Pengelolaan Source Code dengan Git:**
-- Menggunakan `.gitignore` untuk mengecualikan `node_modules/`, `.expo/`, `.env`, berkas kunci/sertifikat, dan `.DS_Store`, serta menyediakan `.env.example` sebagai template aman.
-- Menerapkan *Feature Branch Workflow* (`main` stabil, `develop` integrasi, serta branch fitur seperti `feat/api-auth`, `feat/offline-sync`, `feat/lbs-sensor`, `feat/comm-lifecycle`, `docs/tahap-3`) tanpa menghapus riwayat commit Tahap 2.
-- Pesan commit mengikuti *Conventional Commits* (`feat(...)`, `fix(...)`, `docs(...)`) dan setiap penggabungan branch diverifikasi melalui `npm run typecheck` dan `npx expo-doctor`.
+**UI testing:** dibuktikan dengan `@testing-library/react-native` pada `__tests__/components/`: tombol memanggil handler hanya saat aktif, tab mengumumkan `accessibilityState.selected`, input meneruskan `onChangeText`, pesan error tampil, dan `StatusBadge` selalu menampilkan teks+ikon (tidak hanya warna).
+
+**Asynchronous testing:** dibuktikan dengan fake timers (`jest.useFakeTimers`, `advanceTimersByTimeAsync`) untuk delay Mock API 260 ms, retry exponential backoff, dan timeout 50 ms; serta pengujian antrean `SyncQueueManager` yang memverifikasi status `synced`, `failed` (+`retryCount`), dan `conflict` (HTTP 409) beserta persistensinya di AsyncStorage. Pengujian juga memastikan cleanup listener sensor mengembalikan `remove()`.
+
+**Accessibility testing:** dibuktikan dengan `services/accessibility/accessibilityAudit.ts` yang menghitung rasio kontras memakai rumus luminans WCAG 2.1 (9 pasangan warna; seluruhnya ≥ 4,5:1 — mis. teks utama 17,85:1, teks muted 4,76:1, warning 4,51:1), memeriksa 5 target sentuh (≥44/48 dp), serta unit test perhitungan kontras (hitam-putih = 21:1). Hasil audit 100/100 ditampilkan langsung di Lab T4; checklist manual TalkBack/VoiceOver dan font scaling 200% disediakan untuk perangkat fisik.
+
+**Bukti fisik:** hasil JSON Jest, log eksekusi, dan coverage tersimpan di `docs/evidence/` dan dapat dijalankan ulang dengan `npm test` / `npm run test:coverage`.
+
+---
+
+### SOAL 4 — Bagaimana hasil profiling CPU, memori, baterai, dan frame rate dianalisis?
+
+Analisis profiling dilakukan dengan dua lapis: **instrumentasi in-app** dan **profiler native**.
+
+1. **Instrumen in-app (`services/performance/performanceMonitor.ts` + Lab T4):**
+   - **Frame rate:** `FrameRateSampler` mengambil delta `requestAnimationFrame` selama 5/10 detik, menghitung average FPS, slowest FPS, jumlah jank (>33,3 ms), frozen frame (>700 ms), estimasi dropped frame, dan skor kelancaran 0–100. Pengukuran stabil 60 frame menghasilkan ±60 FPS tanpa jank; frame 800 ms terdeteksi sebagai frozen frame.
+   - **React render:** komponen pembungkus `React.Profiler` merekam `actualDuration` setiap commit; Lab T4 menampilkan total render, render lambat (>16,7 ms), rata-rata dan maksimum, sehingga render 300 baris dapat diuji terkontrol.
+   - **CPU:** `measureTask()` mengukur durasi task JS berat (serialisasi + parsing 500 entitas) terhadap anggaran satu frame (16,7 ms). Sampel disimpan dan ditampilkan.
+   - **Memori:** `readMemorySnapshot()` membaca `performance.memory` bila runtime mendukung. Pada Hermes, metrik native diarahkan ke Android Studio Memory Profiler; indikator kebocoran adalah heap yang terus naik setelah GC atau listener yang tetap aktif setelah layar ditutup.
+   - **Baterai:** `expo-battery` membaca level, state pengisian, dan mode hemat daya; analisis drainase dilakukan dengan `adb shell dumpsys batterystats` pada skenario 30 menit (idle, GPS+sensor, sinkronisasi).
+2. **Profiler native:** Android Studio Profiler (CPU Sample + Call Chart; Memory Heap Dump setelah GC), `adb shell dumpsys gfxinfo ... framestats` untuk frame/jank, dan React DevTools Profiler (Expo Dev Menu) untuk commit duration.
+3. **Ambang analisis:** FPS ≥55 baik (45–54 jank ringan, <45 signifikan), render ≤16,7 ms, jank 0, frozen 0, heap idle <200 MB, drainase idle <10%/jam, ANR 0.
+4. **Hasil & interpretasi:** hasil otomatis deterministik terdokumentasi pada `docs/PROFILING_REPORT_TAHAP_4.md` §4; tabel hasil perangkat disediakan pada §5 dan diisi dari Lab T4/Android Studio. Risiko teridentifikasi: re-render konteks global akibat log API, daftar `ScrollView` panjang, dan overhead dev mode; rekomendasi: `FlatList`, `React.memo`, pemecahan context, virtualisasi log, dan profiling release build.
+
+---
+
+### SOAL 5 — Perbaikan apa yang dilakukan berdasarkan hasil pengujian?
+
+Berdasarkan hasil pengujian, dilakukan 7 perbaikan kode nyata:
+
+1. **Keamanan transport:** `httpClient` sekarang menolak `http://` non-lokal pada mode remote dengan `ApiError INSECURE_TRANSPORT` sebelum data/token dikirim (`utils/urlSafety.ts`, `services/api/httpClient.ts`).
+2. **Keamanan logging:** redaksi header diperluas ke `X-Api-Key`, fungsi sanitasi diekspor dan diuji ulang; kebijakan redaksi dipusatkan di `securityAudit.redactSensitiveHeaders`.
+3. **Aksesibilitas header:** tombol aksi `AppHeader` dinaikkan dari 38 dp menjadi 48 dp (`TouchTarget.minSize`).
+4. **Aksesibilitas chip Lab T3:** menambahkan `accessibilityRole="button"`, label dinamis, `accessibilityState.selected`, dan target sentuh 48 dp.
+5. **Aksesibilitas tombol bersihkan log:** area sentuh 44×44 + role/label.
+6. **Performa instrumen:** progress sampling FPS di-throttle 500 ms dan sampler dibuat single-instance agar pengukuran tidak menciptakan jank sendiri.
+7. **Kualitas pengujian:** perbaikan konfigurasi TypeScript untuk global Jest (`types`), penyesuaian RNTL v14 async API, isolasi mock `Linking`, dan penetapan `AppState.currentState` pada test lifecycle.
+
+Selain itu, ditambahkan halaman **Lab T4** yang menyatukan hasil test, profiling, audit keamanan/aksesibilitas, dan daftar bug dalam satu dashboard, sehingga setiap perbaikan dapat diverifikasi ulang. Seluruh test regresi lulus: **129/129 test, 22/22 suite, 0 error TypeScript**, dengan audit keamanan dan aksesibilitas otomatis masing-masing **100/100**.
+
+---
+
+## 3. Pengelolaan Source Code
+
+- Branch fitur Tahap 4: `feat/testing-infra`, `feat/profiling-lab`, `fix/security-a11y`, `docs/tahap-4`.
+- Conventional Commits: `test(...)`, `feat(...)`, `fix(...)`, `docs(...)`.
+- Setiap merge diverifikasi dengan `npm run typecheck`, `npm test`, dan `npm run test:coverage`.
+- Bukti pengujian (`docs/evidence/`) disertakan dalam repository agar hasil dapat direproduksi.

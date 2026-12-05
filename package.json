@@ -1,19 +1,24 @@
 {
-  "name": "ihsanku-tahap-3",
-  "version": "3.0.0",
+  "name": "ihsanku-tahap-4",
+  "version": "4.0.0",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --runInBand --coverage --coverageReporters=text --coverageReporters=json-summary",
+    "test:ci": "jest --runInBand --ci --json --outputFile=docs/evidence/jest-results.json"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.0.26",
     "expo-auth-session": "~58.0.19",
+    "expo-battery": "~58.0.4",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.8",
     "expo-font": "~58.0.12",
@@ -34,9 +39,36 @@
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
+    "@react-native/jest-preset": "^0.88.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
+    "test-renderer": "^1.3.2",
     "typescript": "~6.0.3"
   },
+  "jest": {
+    "preset": "jest-expo",
+    "testTimeout": 20000,
+    "setupFilesAfterEnv": [
+      "<rootDir>/jest.setup.ts"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/docs/"
+    ],
+    "collectCoverageFrom": [
+      "services/**/*.{ts,tsx}",
+      "types/api/parsers.ts",
+      "types/api/common.ts",
+      "utils/**/*.ts",
+      "config/env.ts",
+      "components/**/*.tsx",
+      "!**/node_modules/**"
+    ],
+    "coverageDirectory": "docs/evidence/coverage"
+  },
   "private": true,
-  "description": "IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri (Tahap 3: API, LBS, Sensor, dan Komunikasi)"
+  "description": "IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri (Tahap 4: Testing, Profiling, Keamanan, dan Aksesibilitas)"
 }

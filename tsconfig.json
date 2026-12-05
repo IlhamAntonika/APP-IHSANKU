@@ -8,6 +8,7 @@
     ],
     "jsx": "react-jsx",
     "strict": true,
+    "types": ["jest", "node", "react"],
     "moduleResolution": "bundler",
     "allowJs": true,
     "esModuleInterop": true,

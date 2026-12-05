@@ -37,6 +37,11 @@ yarn-error.*
 *.tsbuildinfo
 coverage/
 
+# Bukti pengujian Tahap 4 tetap di-commit sebagai lampiran
+!docs/evidence/
+!docs/evidence/coverage/
+!docs/evidence/coverage/**
+
 # OS & Editor artifacts
 .DS_Store
 Thumbs.db
