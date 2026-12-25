@@ -47,12 +47,17 @@ Fitur lintas peran: autentikasi JWT + SecureStore, OAuth 2.0 PKCE, REST API mock
 | Audit keamanan | 100/100 |
 | Audit aksesibilitas | 100/100 |
 | Web build | 1,64 MB (69 berkas, sebelum kompresi); arsip 0,48 MB |
+| Web publik | https://ilhamantonika.github.io/ |
+| APK preview | 90,55 MB (EAS Build, versionCode 5) |
+| AAB production | 63,25 MB (EAS Build, versionCode 6) |
+| Video demo publik | https://youtu.be/C-K-8oHC8kY |
 
 ## 5. Artefak Rilis
 
-- `dist/` dan `release/IHSANKU-TAHAP5-WEB.zip` — web final.
+- Web publik https://ilhamantonika.github.io/ serta `dist/` dan `release/IHSANKU-TAHAP5-WEB.zip`.
+- APK preview dan AAB production di GitHub Releases `v5.0.0`: https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0.
 - `docs/poster/POSTER_TAHAP5.png` dan `.pdf` — poster.
-- `docs/video/DEMO_TAHAP5.mp4` — video demo bernarasi (3:25).
+- `docs/video/DEMO_TAHAP5.mp4` — video demo teknis bernarasi (3:27); video publikasi 1:56 di https://youtu.be/C-K-8oHC8kY.
 - `docs/evidence/EVIDENCE_TAHAP5.pdf` — evidence submission.
 - `docs/screenshots/` — screenshot lima peran dan Lab T3/T4/T5.
 - `docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md` — jawaban, refleksi, job-desk, panduan submit.
@@ -72,5 +77,7 @@ Web final dapat dilayani dengan `npx serve dist` atau `python -m http.server 878
 ## 7. Tautan
 
 - Repository: `https://github.com/IlhamAntonika/APP-IHSANKU`
-- Video demo: unggah `docs/video/DEMO_TAHAP5.mp4` ke YouTube publik lalu tempel tautannya.
+- Web demo: `https://ilhamantonika.github.io/`
+- Rilis APK/AAB: `https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0`
+- Video demo publik: `https://youtu.be/C-K-8oHC8kY`
 - Dokumentasi lengkap: `README.md`, `docs/OPTIMASI_TAHAP_5.md`, `docs/RELEASE_NOTES_TAHAP_5.md`, `docs/REFLEKSI_TAHAP_5.md`.

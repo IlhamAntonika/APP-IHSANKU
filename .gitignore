@@ -50,3 +50,7 @@ Thumbs.db
 # Local assistant configuration (not part of the app deliverable)
 .kilo/
 AGENTS.md
+
+# EAS build outputs (published as GitHub Release assets)
+release/*.apk
+release/*.aab

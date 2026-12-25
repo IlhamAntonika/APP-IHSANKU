@@ -25,15 +25,20 @@ npm test
 npm run test:ci
 npm run test:coverage
 npm run export:web
+npm run build:android:preview
+npm run build:android:production
 ```
 
-## Ringkasan Hasil Terakhir (23 Desember 2026)
+## Ringkasan Hasil Terakhir (25 Desember 2026)
 
 - 24/24 suite lulus, 135/135 test lulus
 - Statement 66,30% • Line 66,89% • Function 55,33% • Branch 51,94%
 - `npm run typecheck` → 0 error
 - Audit keamanan 100/100 • Audit aksesibilitas 100/100 (pemeriksaan otomatis)
 - Web build: 69 berkas, 1,64 MB sebelum kompresi; arsip `release/IHSANKU-TAHAP5-WEB.zip` 0,48 MB
-- Uji web lima peran dan layar Riwayat Pembayaran berjalan tanpa error konsol
+- Web publik: https://ilhamantonika.github.io/ (HTTP 200, smoke test tanpa error konsol)
+- EAS Build: APK preview 90,55 MB (versionCode 5) dan AAB production 63,25 MB (versionCode 6), selesai 25 Desember 2026
+- Aset rilis: https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0
+- Video demo publik: https://youtu.be/C-K-8oHC8kY (Public, oEmbed HTTP 200, 1:56)
 
 Untuk bukti perangkat (screenshot lima peran dan Lab T3/T4/T5, video demo, poster), lihat `docs/screenshots/`, `docs/video/`, dan `docs/poster/`.

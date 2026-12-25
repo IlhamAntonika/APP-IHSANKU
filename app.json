@@ -21,7 +21,7 @@
     },
     "android": {
       "package": "id.ac.umm.informatika.ihsanku",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#065F46"
@@ -53,6 +53,17 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "9cfe601a-c44b-4573-89bb-8d64b6f28542"
+      }
+    },
+    "owner": "ilhamantonika"
   }
 }

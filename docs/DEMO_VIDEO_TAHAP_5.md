@@ -1,15 +1,35 @@
 # PANDUAN DEMO VIDEO — IHSANKU TAHAP 5
 
-**File video:** `docs/video/DEMO_TAHAP5.mp4`  
-**Durasi:** 3 menit 25 detik (205 detik)  
-**Resolusi:** 1920 × 1080, 24 fps, H.264 + AAC  
-**Ukuran:** sekitar 5,7 MB  
-**Narasi:** Bahasa Indonesia, suara `id-ID-GadisNeural`  
-**Sumber visual:** screenshot asli aplikasi web IHSANKU v5.0.0 yang diambil otomatis dari lima peran dan Lab Tahap 3, 4, 5.
+**Video demo publik (YouTube):** https://youtu.be/C-K-8oHC8kY  
+**Judul YouTube:** IHSANKU v5.0.0 — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri | Demo Produk  
+**Durasi video publik:** 1 menit 56 detik, 1920 × 1080, 30 fps  
+**Video teknis repo:** `docs/video/DEMO_TAHAP5.mp4`  
+**Durasi video teknis:** 3 menit 27 detik, 1920 × 1080, 24 fps, sekitar 5,7 MB  
+**Narasi video teknis:** Bahasa Indonesia, suara `id-ID-GadisNeural`  
+**Sumber visual:** video publik memakai animasi papan tulis dan screenshot UI asli; video teknis memakai screenshot asli lima peran dan Lab Tahap 3, 4, 5.
 
 ---
 
-## 1. Storyboard & Timestamp
+## 1. Video Publikasi YouTube
+
+- **URL publik:** https://youtu.be/C-K-8oHC8kY
+- **Status:** Public, dapat dibuka tanpa login (diverifikasi melalui YouTube oEmbed HTTP 200).
+- **Isi:** masalah nyata pesantren, solusi IHSANKU, lima peran, fitur Ustadz dan Wali Santri, alur keuangan transparan, fasilitas digital lain, ekosistem terintegrasi, dan penutup.
+- **Timestamp:**
+  - 0:00 Masalah nyata di pesantren
+  - 0:16 Satu aplikasi, lima peran
+  - 0:31 Ustadz: catat lebih mudah
+  - 0:43 Wali Santri: pantau dari mana saja
+  - 0:57 Keuangan lebih transparan
+  - 1:20 Fasilitas digital lainnya
+  - 1:34 Ekosistem terintegrasi
+  - 1:44 Penutup
+- **Catatan prototipe:** alur pembayaran pada video masih simulasi pencatatan dan belum terhubung ke bank.
+- **Kelengkapan teknis di deskripsi:** 24 suite / 135 test, TypeScript 0 error, audit 100/100, 5 optimasi, link web demo https://ilhamantonika.github.io/, dan repository https://github.com/IlhamAntonika/APP-IHSANKU.
+
+---
+
+## 2. Storyboard Video Teknis (Repo)
 
 | Scene | Waktu | Judul | Isi |
 | :---: | :--- | :--- | :--- |
@@ -22,7 +42,7 @@
 
 ---
 
-## 2. Naskah Narasi
+## 3. Naskah Narasi Video Teknis
 
 **Scene 1 — Pembukaan & masalah**
 
@@ -50,10 +70,12 @@ Pada tahap lima, kami menerapkan lima optimasi: memisahkan Diagnostics Context a
 
 ---
 
-## 3. Cara Mengunggah ke YouTube (Wajib Publik)
+## 4. Panduan Unggah YouTube (Sudah Dilaksanakan)
+
+**Status:** Video publikasi sudah diunggah dan berstatus **Public** di https://youtu.be/C-K-8oHC8kY. Panduan berikut dipertahankan untuk reproduksi atau unggah ulang.
 
 1. Buka [YouTube Studio](https://studio.youtube.com), pilih **Create → Upload videos**.
-2. Unggah file `docs/video/DEMO_TAHAP5.mp4`.
+2. Unggah file video publikasi (versi 1:56) atau `docs/video/DEMO_TAHAP5.mp4` untuk versi teknis.
 3. Isi detail berikut:
    - **Title:** `IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri | Demo Tahap 5`
    - **Description:**
@@ -83,7 +105,7 @@ Pada tahap lima, kami menerapkan lima optimasi: memisahkan Diagnostics Context a
 
 ---
 
-## 4. Cara Membuat Ulang Video
+## 5. Cara Membuat Ulang Video Teknis
 
 Video dibuat dari screenshot asli aplikasi web (folder `docs/screenshots/`) menggunakan Python PIL dan ffmpeg, dengan narasi dari `edge-tts` (`id-ID-GadisNeural`). Skrip pembuat video tidak disertakan dalam repositori agar ukuran tetap ringan, tetapi langkah reproduksinya:
 
@@ -95,7 +117,7 @@ Video dibuat dari screenshot asli aplikasi web (folder `docs/screenshots/`) meng
 
 ---
 
-## 5. Catatan
+## 6. Catatan
 
 - Video ini merupakan **demo produk akhir**, bukan rekaman perangkat Android fisik. Rekaman perangkat fisik dapat ditambahkan setelah APK dibangun melalui EAS.
 - Jika ingin mengganti narasi, gunakan naskah di bagian 2 dan suara Bahasa Indonesia yang jelas.

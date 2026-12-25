@@ -84,21 +84,21 @@ export const TAHAP5_RELEASE_CHECKLIST: Tahap5ReleaseChecklistItem[] = [
     title: 'APK/Web final',
     done: true,
     detail:
-      'Web final v5.0.0 diekspor ke dist/ dan diarsipkan di release/IHSANKU-TAHAP5-WEB.zip. Profil EAS preview (APK) dan production (AAB) tersedia untuk build Android.',
+      'Web final v5.0.0 live di https://ilhamantonika.github.io/ dan diarsipkan di release/IHSANKU-TAHAP5-WEB.zip. APK preview dan AAB production sudah dibangun melalui EAS dan tersedia di GitHub Releases.',
   },
   {
     id: 'source-release',
     title: 'Source code dan release',
     done: true,
     detail:
-      'Source code Tahap 5 di folder APP-IHSANKU-TAHAP-5, versi 5.0.0, release notes, changelog, dan tag rilis siap dibuat.',
+      'Source code Tahap 5 v5.0.0 di repository GitHub, release notes, changelog, tag v5.0.0, dan aset rilis APK/AAB.',
   },
   {
     id: 'demo-video',
     title: 'Demo video',
     done: true,
     detail:
-      'Script, storyboard, dan aset video demo tersedia di docs/DEMO_VIDEO_TAHAP_5.md dan docs/video/. Unggah ke YouTube publik lalu isi tautan di Kognova.',
+      'Video demo publikasi 1:56 tersedia di https://youtu.be/C-K-8oHC8kY; video teknis 3:27 tersedia di docs/video/DEMO_TAHAP5.mp4.',
   },
   {
     id: 'poster-docs',
@@ -127,7 +127,7 @@ export const TAHAP5_PUBLICATION = {
   title: 'IHSANKU — Aplikasi Mobile Manajemen Pesantren dan Portal Wali Santri',
   tagline: 'Satu aplikasi untuk lima peran: Ustadz, Musyrif, Wali, Pimpinan, dan Santri.',
   summary:
-    'IHSANKU menyelesaikan masalah pencatatan manual pesantren yang terpisah-pisah dengan menghadirkan satu aplikasi mobile inklusif untuk presensi, tahfidz, kedisiplinan, perizinan, kesehatan, keuangan, perpustakaan, cashless, dan pengawasan asrama. Produk akhir v5.0.0 telah melalui 135 test otomatis (24 suite), audit keamanan, audit aksesibilitas, profiling performa, optimasi render, serta siap dirilis sebagai web final dan APK melalui EAS Build.',
+    'IHSANKU menyelesaikan masalah pencatatan manual pesantren yang terpisah-pisah dengan menghadirkan satu aplikasi mobile inklusif untuk presensi, tahfidz, kedisiplinan, perizinan, kesehatan, keuangan, perpustakaan, cashless, dan pengawasan asrama. Produk akhir v5.0.0 telah melalui 135 test otomatis (24 suite), audit keamanan, audit aksesibilitas, profiling performa, optimasi render, serta tersedia sebagai web final publik dan APK/AAB melalui EAS Build.',
   keywords: [
     'manajemen pesantren',
     'portal wali santri',
@@ -137,7 +137,9 @@ export const TAHAP5_PUBLICATION = {
     'IHSANKU',
   ],
   githubUrl: 'https://github.com/IlhamAntonika/APP-IHSANKU',
-  youtubeUrl: '',
+  webUrl: 'https://ilhamantonika.github.io/',
+  youtubeUrl: 'https://youtu.be/C-K-8oHC8kY',
+  releaseUrl: 'https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0',
   webBuildArtifact: 'release/IHSANKU-TAHAP5-WEB.zip',
   posterPath: 'docs/poster/POSTER_TAHAP5.png',
   evidencePath: 'docs/evidence/EVIDENCE_TAHAP5.pdf',
@@ -180,33 +182,33 @@ export const TAHAP5_TEAM = [
 
 export const TAHAP5_DEMO_SCENES = [
   {
-    time: '0:00–0:20',
-    title: 'Pembukaan & masalah',
-    detail: 'Latar belakang pesantren, lima peran pengguna, dan janji solusi IHSANKU.',
+    time: '0:00–0:16',
+    title: 'Masalah nyata pesantren',
+    detail: 'Pencatatan manual yang terpisah-pisah dan dampaknya bagi pesantren, wali, dan pimpinan.',
   },
   {
-    time: '0:20–0:50',
-    title: 'Login lima peran',
-    detail: 'Autentikasi JWT + SecureStore, pemilihan akun demo, dan RBAC tiap peran.',
+    time: '0:16–0:31',
+    title: 'Satu aplikasi, lima peran',
+    detail: 'IHSANKU sebagai solusi terpadu untuk Ustadz, Musyrif, Wali Santri, Pimpinan, dan Santri.',
   },
   {
-    time: '0:50–1:40',
-    title: 'Fitur inti',
-    detail: 'Dashboard Ustadz, Musyrif, Wali, Pimpinan, Santri: presensi, tahfidz, izin, keuangan.',
+    time: '0:31–0:57',
+    title: 'Fitur inti Ustadz & Wali',
+    detail: 'Pencatatan presensi, tahfidz, nilai, serta pemantauan anak oleh wali dari mana saja.',
   },
   {
-    time: '1:40–2:20',
-    title: 'API, offline, perangkat',
-    detail: 'Lab Tahap 3: transport mock/remote, antrean offline, GPS, sensor, notifikasi, lifecycle.',
+    time: '0:57–1:20',
+    title: 'Keuangan transparan',
+    detail: 'Alur tagihan, QRIS/VA, dan ringkasan keuangan dengan catatan prototipe masih simulasi.',
   },
   {
-    time: '2:20–2:50',
-    title: 'Testing & profiling',
-    detail: 'Lab Tahap 4: 135 test otomatis, audit keamanan 100/100, aksesibilitas 100/100, profiling FPS/memori.',
+    time: '1:20–1:34',
+    title: 'Fasilitas digital lain',
+    detail: 'Kartu digital, cashless, perpustakaan, dan patroli asrama.',
   },
   {
-    time: '2:50–3:20',
-    title: 'Optimasi & rilis',
-    detail: 'Lab Tahap 5: 5 optimasi performa, checklist rilis 5/5, web build v5.0.0, penutup.',
+    time: '1:34–1:56',
+    title: 'Ekosistem & penutup',
+    detail: 'Satu sumber data untuk semua peran, identitas IHSANKU, dan penutup.',
   },
 ];

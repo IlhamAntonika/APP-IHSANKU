@@ -29,6 +29,9 @@ describe('Data Tahap 5', () => {
 
   it('menyusun publikasi, metrik, dan 6 adegan demo video', () => {
     expect(TAHAP5_PUBLICATION.githubUrl.startsWith('https://')).toBe(true);
+    expect(TAHAP5_PUBLICATION.webUrl.startsWith('https://')).toBe(true);
+    expect(TAHAP5_PUBLICATION.youtubeUrl.startsWith('https://')).toBe(true);
+    expect(TAHAP5_PUBLICATION.releaseUrl.startsWith('https://')).toBe(true);
     expect(TAHAP5_PUBLICATION.summary).not.toContain('<');
     expect(TAHAP5_RELEASE_METRICS.length).toBeGreaterThanOrEqual(4);
     expect(TAHAP5_DEMO_SCENES).toHaveLength(6);

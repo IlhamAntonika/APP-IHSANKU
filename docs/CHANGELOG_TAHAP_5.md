@@ -60,7 +60,10 @@ Semua perubahan penting pada proyek IHSANKU dicatat dalam dokumen ini. Format me
 - 24 suite / 135 test lulus.
 - `tsc --noEmit` 0 error.
 - Coverage: statement 66,30%, line 66,89%, function 55,33%, branch 51,94%.
-- Web build 1,64 MB (69 berkas); arsip rilis 0,48 MB.
+- Web build 1,64 MB (69 berkas); arsip rilis 0,48 MB; live di https://ilhamantonika.github.io/.
+- EAS Build: APK preview 90,55 MB (versionCode 5) dan AAB production 63,25 MB (versionCode 6) berhasil.
+- Video demo publik: https://youtu.be/C-K-8oHC8kY.
+- GitHub Release: https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0.
 
 ---
 

@@ -10,14 +10,14 @@
 
 ## 0. Checklist 5 Butir (centang semua)
 
-- [x] **APK/Web final** — Web final v5.0.0 di `dist/` dan arsip `release/IHSANKU-TAHAP5-WEB.zip`; profil EAS `preview` (APK) dan `production` (AAB) siap dijalankan.
-- [x] **Source Code dan release** — Folder `APP-IHSANKU-TAHAP-5`, versi `5.0.0`, `app.json`, `eas.json`, ikon aplikasi, `docs/RELEASE_NOTES_TAHAP_5.md`, `docs/CHANGELOG_TAHAP_5.md`.
-- [x] **Demo video** — `docs/video/DEMO_TAHAP5.mp4` (3 menit 25 detik, narasi Bahasa Indonesia, 1080p) + script `docs/DEMO_VIDEO_TAHAP_5.md`. **Unggah ke YouTube publik lalu tempel tautannya di kolom Link Eksternal.**
+- [x] **APK/Web final** — Web final v5.0.0 live di `https://ilhamantonika.github.io/` dan arsip `release/IHSANKU-TAHAP5-WEB.zip`; APK preview dan AAB production sudah dibangun melalui EAS dan tersedia di GitHub Releases `v5.0.0`.
+- [x] **Source Code dan release** — Repository `https://github.com/IlhamAntonika/APP-IHSANKU`, versi `5.0.0`, `app.json`, `eas.json`, ikon aplikasi, `docs/RELEASE_NOTES_TAHAP_5.md`, `docs/CHANGELOG_TAHAP_5.md`, dan aset rilis APK/AAB.
+- [x] **Demo video** — Video demo publikasi 1 menit 56 detik sudah diunggah publik di `https://youtu.be/C-K-8oHC8kY`; video teknis 3 menit 27 detik tersedia di `docs/video/DEMO_TAHAP5.mp4` dan `docs/DEMO_VIDEO_TAHAP_5.md`.
 - [x] **Poster/dokumentasi** — `docs/poster/POSTER_TAHAP5.png` dan `.pdf`, `README.md`, `docs/DOKUMENTASI_SINGKAT_TAHAP_5.md`, `docs/OPTIMASI_TAHAP_5.md`.
 - [x] **Refleksi dan ringkasan publikasi** — `docs/REFLEKSI_TAHAP_5.md` dan jawaban Soal 5 di bawah.
 
-**File evidence yang diunggah:** `docs/evidence/EVIDENCE_TAHAP5.pdf` (1,14 MB, di bawah batas 2 MB).  
-**Link eksternal (opsional):** isi URL YouTube publik setelah video diunggah, contoh: `https://youtu.be/VIDEO_ID` (lihat bagian 5).
+**File evidence yang diunggah:** `docs/evidence/EVIDENCE_TAHAP5.pdf` (ukuran di bawah batas 2 MB).  
+**Link eksternal (opsional):** `https://youtu.be/C-K-8oHC8kY` (video demo publik IHSANKU v5.0.0).
 
 ---
 
@@ -29,7 +29,7 @@ Produk akhir IHSANKU v5.0.0 merupakan hasil transformasi dari masalah nyata di p
 
 Pada Tahap 3, rancangan diwujudkan menjadi aplikasi React Native Expo dengan 36 lebih layar untuk lima peran, autentikasi JWT dan SecureStore, OAuth 2.0 PKCE, REST API client dengan mode mock dan remote, offline-first dengan antrean sinkronisasi untuk tujuh kondisi jaringan, GPS dan location-based services, sensor akselerometer dan giroskop, telephony, notifikasi lokal dan push, serta pemantauan siklus hidup aplikasi. Tahap 4 berfokus pada mutu: 22 suite dan 129 test otomatis, audit keamanan, audit aksesibilitas, profiling frame rate, memori, CPU, dan baterai, serta perbaikan tujuh bug nyata.
 
-Pada Tahap 5, produk dimatangkan menjadi release candidate v5.0.0. Lima optimasi diterapkan: memisahkan DiagnosticsContext agar log API tidak memicu render ulang global, mengubah sepuluh layar daftar dari ScrollView menjadi FlatList dengan performance props, membungkus komponen kartu dengan React.memo, memoisasi filter dengan useMemo dan useCallback, serta menyiapkan build web final dan konfigurasi EAS untuk APK dan AAB. Hasil akhirnya adalah 24 suite dan 135 test otomatis yang seluruhnya lulus, typecheck nol error, audit keamanan dan aksesibilitas 100/100, web build statis 1,64 MB, ikon aplikasi, halaman Lab Tahap 5, poster, video demo bernarasi, evidence PDF, serta dokumentasi rilis. Dengan demikian, IHSANKU berubah dari proses administrasi manual yang terfragmentasi menjadi satu aplikasi mobile inklusif yang siap diuji lapangan dan siap dirilis.
+Pada Tahap 5, produk dimatangkan menjadi release candidate v5.0.0. Lima optimasi diterapkan: memisahkan DiagnosticsContext agar log API tidak memicu render ulang global, mengubah sepuluh layar daftar dari ScrollView menjadi FlatList dengan performance props, membungkus komponen kartu dengan React.memo, memoisasi filter dengan useMemo dan useCallback, serta menyiapkan build web final dan konfigurasi EAS untuk APK dan AAB. Hasil akhirnya adalah 24 suite dan 135 test otomatis yang seluruhnya lulus, typecheck nol error, audit keamanan dan aksesibilitas 100/100, web build statis 1,64 MB yang live di https://ilhamantonika.github.io/, APK preview dan AAB production hasil EAS Build, video demo publik di https://youtu.be/C-K-8oHC8kY, ikon aplikasi, halaman Lab Tahap 5, poster, evidence PDF, serta dokumentasi rilis. Dengan demikian, IHSANKU berubah dari proses administrasi manual yang terfragmentasi menjadi satu aplikasi mobile inklusif yang siap diuji lapangan dan siap dirilis.
 
 ---
 
@@ -40,14 +40,14 @@ Pada Tahap 5, produk dimatangkan menjadi release candidate v5.0.0. Lima optimasi
 2. **Arsitektur offline-first dan integrasi:** transport API mock dan remote, JWT dengan SecureStore, OAuth PKCE, antrean sinkronisasi tujuh kondisi, idempotency key, penanganan konflik 409, GPS, sensor, telephony, notifikasi, dan lifecycle telah terimplementasi serta teruji.
 3. **Mutu dan keamanan:** 24 suite dan 135 test otomatis lulus 100 persen, typecheck nol error, audit keamanan 100/100, audit aksesibilitas 100/100, coverage statement 66,30 persen, line 66,89 persen, function 55,33 persen, dan branch 51,94 persen. Tujuh bug Tahap 4 telah diperbaiki dan diverifikasi.
 4. **Optimasi performa:** lima optimasi Tahap 5 diterapkan dan didokumentasikan dengan bukti kode serta test baru untuk DiagnosticsContext dan data rilis.
-5. **Kesiapan rilis dan publikasi:** versi 5.0.0 memiliki ikon aplikasi, favicon, eas.json untuk profil development, preview APK, dan production AAB, web build final, poster, video demo bernarasi Bahasa Indonesia, evidence PDF, release notes, changelog, dan refleksi.
+5. **Kesiapan rilis dan publikasi:** versi 5.0.0 memiliki web final publik di https://ilhamantonika.github.io/, APK preview dan AAB production melalui EAS Build, video demo publik di https://youtu.be/C-K-8oHC8kY, ikon aplikasi, favicon, eas.json, poster, evidence PDF, release notes, changelog, dan refleksi.
 
 **Yang belum berhasil atau masih terbatas:**
-1. **APK dan AAB belum dibangun di mesin lokal** karena Android SDK dan JDK tidak tersedia; konfigurasi EAS sudah siap, tetapi build memerlukan akun Expo dan koneksi ke layanan EAS Build.
-2. **Backend produksi belum tersedia.** Mode remote diuji dengan fetch tiruan, OAuth PKCE belum dikonfigurasi dengan penyedia identitas nyata, dan Expo Push Token memerlukan EAS Project ID.
-3. **Coverage belum menyeluruh** pada seluruh layar UI dan alur end-to-end; pengujian perangkat fisik untuk GPS, sensor, dialer, notifikasi, TalkBack, dan low-memory masih berupa checklist manual.
-4. **Video demo belum diunggah ke YouTube publik** karena memerlukan akun YouTube pemilik; file video sudah siap diunggah dan tinggal ditempel tautannya.
-5. **Web final belum di-deploy ke hosting HTTPS publik** dan masih berupa build statis yang dapat dijalankan lokal atau diunggah ke layanan hosting.
+1. **APK dan AAB sudah dibangun melalui EAS Build, tetapi belum diuji pada perangkat fisik nyata.** Pengujian fungsional saat ini dilakukan pada web build, headless browser, dan test otomatis; pengujian GPS, sensor, dialer, notifikasi, TalkBack, dan low-memory pada perangkat Android masih berupa checklist manual.
+2. **Backend produksi belum tersedia.** Mode remote diuji dengan fetch tiruan, OAuth PKCE belum dikonfigurasi dengan penyedia identitas nyata, dan push notification memerlukan kredensial produksi.
+3. **Coverage belum menyeluruh** pada seluruh layar UI dan alur end-to-end; cakupan saat ini 66,30 persen statement dan 66,89 persen line.
+4. **Web final sudah live di GitHub Pages, tetapi masih memakai data mock** dan belum terhubung ke backend produksi; hosting ini cocok untuk demo dan penilaian, bukan operasi pesantren sesungguhnya.
+5. **Publikasi Play Store belum dilakukan.** AAB production sudah tersedia, tetapi belum diunggah ke Play Console dan belum melalui penandatanganan rilis toko.
 6. **Fitur lanjutan belum dikerjakan**, antara lain pembayaran daring, chat wali dan ustadz, mode gelap, dukungan multi-pesantren, serta integrasi DAPODIK atau EMIS.
 
 ---
@@ -59,7 +59,7 @@ Empat Sub-CPMK mata kuliah Pemrograman Mobile dipenuhi melalui bukti yang dapat 
 1. **Sub-CPMK 1 — Menganalisis kebutuhan dan merancang solusi mobile:** dibuktikan dengan proposal Tahap 1, SRS Tahap 2, analisis pengguna, persona, use case, user flow, traceability matrix, design system WCAG 2.1, serta perancangan akses berbasis peran untuk lima pengguna. Kebutuhan pengguna diterjemahkan menjadi 36 lebih layar dan fitur yang terukur.
 2. **Sub-CPMK 2 — Mengimplementasikan aplikasi mobile terintegrasi:** dibuktikan dengan aplikasi React Native Expo yang berjalan pada web dan siap dibangun ke Android. Implementasi mencakup REST API client, JWT dan SecureStore, OAuth PKCE, offline queue, GPS, sensor, telephony, notifikasi, lifecycle, dan integrasi lintas layar dengan state global yang dikelola AppContext dan DiagnosticsContext.
 3. **Sub-CPMK 3 — Menguji, memprofiling, serta memvalidasi keamanan dan aksesibilitas:** dibuktikan dengan 24 suite dan 135 test otomatis, audit keamanan 100/100, audit aksesibilitas 100/100, laporan profiling frame rate, memori, CPU, dan baterai, tujuh bug yang diperbaiki, serta bukti log dan JSON di folder docs/evidence.
-4. **Sub-CPMK 4 — Memfinalisasi, mengoptimasi, merilis, dan mempublikasikan produk:** dibuktikan dengan lima optimasi performa, build web final v5.0.0, konfigurasi EAS untuk APK dan AAB, poster, video demo, dokumentasi rilis, refleksi, dan ringkasan publikasi.
+4. **Sub-CPMK 4 — Memfinalisasi, mengoptimasi, merilis, dan mempublikasikan produk:** dibuktikan dengan lima optimasi performa, web final publik v5.0.0 di https://ilhamantonika.github.io/, APK preview dan AAB production melalui EAS Build, video demo publik di https://youtu.be/C-K-8oHC8kY, poster, dokumentasi rilis, refleksi, dan ringkasan publikasi.
 
 **Kebutuhan pengguna yang terpenuhi:**
 - **Ustadz:** presensi, nilai, tahfidz, pencarian dan detail santri, riwayat.
@@ -73,12 +73,12 @@ Empat Sub-CPMK mata kuliah Pemrograman Mobile dipenuhi melalui bukti yang dapat 
 
 ### SOAL 4 — Apa rencana pengembangan berikutnya dan kesiapan produk untuk dirilis?
 
-**Kesiapan rilis:** IHSANKU v5.0.0 berada pada status release candidate. Checklist rilis 5/5 terpenuhi, 135 test otomatis lulus, typecheck nol error, audit keamanan dan aksesibilitas 100/100, serta build web final dan konfigurasi EAS sudah tersedia. Produk siap untuk beta terbatas di satu pesantren setelah tiga langkah berikut: membangun APK preview melalui EAS Build, men-deploy web build ke hosting HTTPS, dan menghubungkan backend produksi yang aman.
+**Kesiapan rilis:** IHSANKU v5.0.0 berada pada status release candidate. Checklist rilis 5/5 terpenuhi, 135 test otomatis lulus, typecheck nol error, audit keamanan dan aksesibilitas 100/100, web final sudah live di https://ilhamantonika.github.io/, APK preview dan AAB production sudah dibangun melalui EAS Build, serta video demo sudah publik di https://youtu.be/C-K-8oHC8kY. Produk siap untuk beta terbatas di satu pesantren setelah tiga langkah berikut: memasang APK preview dan melakukan UAT lima peran pada perangkat fisik, menghubungkan backend produksi yang aman, serta melengkapi konfigurasi OAuth PKCE, push notification, dan pemantauan crash.
 
-**Syarat sebelum rilis publik penuh:** backend produksi dengan HTTPS dan basis data nyata, konfigurasi OAuth PKCE dan EAS Project ID untuk push notification, penandatanganan aplikasi Android, kebijakan privasi dan persetujuan pengguna, uji perangkat fisik menyeluruh, serta pemantauan crash dan analitik.
+**Syarat sebelum rilis publik penuh:** backend produksi dengan HTTPS dan basis data nyata, konfigurasi OAuth PKCE dan push notification produksi, unggah AAB ke Play Console beserta penandatanganan rilis, kebijakan privasi dan persetujuan pengguna, uji perangkat fisik menyeluruh, serta pemantauan crash dan analitik.
 
 **Rencana pengembangan berikutnya:**
-1. **Jangka pendek (1 sampai 2 minggu):** build APK preview dan AAB production melalui EAS, deploy web ke hosting HTTPS, implementasi backend produksi, UAT lima peran, dan pengujian notifikasi push.
+1. **Jangka pendek (1 sampai 2 minggu):** pasang APK preview dan lakukan UAT lima peran di perangkat fisik, implementasi backend produksi, konfigurasi OAuth PKCE dan push notification, serta unggah AAB ke Play Console untuk beta.
 2. **Jangka menengah (1 sampai 2 bulan):** sinkronisasi real-time, integrasi payment gateway QRIS atau Midtrans untuk tagihan SPP, ekspor laporan PDF dan Excel, chat wali dan ustadz, mode gelap, serta peningkatan coverage test dan pengujian end-to-end.
 3. **Jangka panjang:** dukungan multi-pesantren, analitik pembelajaran dan rekomendasi tahfidz berbasis data, integrasi DAPODIK atau EMIS, rilis iOS, CI/CD otomatis, serta pemantauan kualitas produksi.
 
@@ -92,7 +92,7 @@ Empat Sub-CPMK mata kuliah Pemrograman Mobile dipenuhi melalui bukti yang dapat 
 
 **Solusi mobile.** IHSANKU hadir sebagai satu aplikasi mobile inklusif berbasis React Native Expo untuk lima peran: Ustadz, Musyrif, Wali Santri, Pimpinan, dan Santri. Aplikasi menyatukan presensi, tahfidz, perizinan, kedisiplinan, kesehatan, keuangan, perpustakaan, cashless, kartu digital, laporan, dan notifikasi. IHSANKU mendukung autentikasi JWT dengan penyimpanan aman, mode offline-first dengan antrean sinkronisasi, integrasi GPS dan sensor, notifikasi, serta desain yang memenuhi standar aksesibilitas WCAG.
 
-**Hasil.** Produk akhir v5.0.0 memiliki 36 lebih layar, 24 suite dan 135 test otomatis yang seluruhnya lulus, audit keamanan dan aksesibilitas 100/100, serta lima optimasi performa pada state, daftar, dan komponen. Build web final dan konfigurasi rilis Android telah tersedia.
+**Hasil.** Produk akhir v5.0.0 memiliki 36 lebih layar, 24 suite dan 135 test otomatis yang seluruhnya lulus, audit keamanan dan aksesibilitas 100/100, serta lima optimasi performa pada state, daftar, dan komponen. Web final tersedia di https://ilhamantonika.github.io/, APK preview dan AAB production sudah dibangun melalui EAS Build, dan video demo publik tersedia di https://youtu.be/C-K-8oHC8kY.
 
 **Manfaat.** IHSANKU mempercepat administrasi pesantren, meningkatkan transparansi kepada wali santri, membantu pimpinan mengambil keputusan berbasis data, dan memberikan pengalaman digital yang inklusif bagi seluruh pengguna. Dengan arsitektur offline-first, aplikasi tetap dapat digunakan pada koneksi terbatas, sehingga cocok untuk lingkungan pesantren di daerah.
 
@@ -108,11 +108,11 @@ Saya belajar bahwa aplikasi mobile yang baik bukan hanya kumpulan layar, tetapi 
 
 ### Masalah apa yang dihadapi?
 
-Masalah teknis utama adalah re-render global ketika log API berubah, daftar panjang yang dirender sekaligus dengan ScrollView, komponen kartu yang ikut dirender ulang tanpa perubahan props, serta filter yang dihitung ulang setiap render. Selain itu, pengujian modul native Expo memerlukan mock yang cermat, pengujian async memerlukan fake timers, dan sebagian build Android tidak dapat dijalankan di mesin lokal karena ketiadaan Android SDK dan JDK. Tantangan lain adalah menjaga konsistensi dokumen dan bukti lintas tahap serta memastikan jawaban Kognova aman dari karakter yang dipotong server.
+Masalah teknis utama adalah re-render global ketika log API berubah, daftar panjang yang dirender sekaligus dengan ScrollView, komponen kartu yang ikut dirender ulang tanpa perubahan props, serta filter yang dihitung ulang setiap render. Selain itu, pengujian modul native Expo memerlukan mock yang cermat, pengujian async memerlukan fake timers, dan build Android tidak dapat dijalankan di mesin lokal karena ketiadaan Android SDK dan JDK sehingga akhirnya dilakukan melalui EAS Build cloud. Tantangan lain adalah menjaga konsistensi dokumen dan bukti lintas tahap, men-deploy web statis ke subpath GitHub Pages, serta memastikan jawaban Kognova aman dari karakter yang dipotong server.
 
 ### Bagaimana cara menyelesaikannya?
 
-Kami mulai dari pengukuran dan bukti: membaca laporan profiling Tahap 4, mengidentifikasi titik panas, lalu memperbaiki akar masalah. Log API dipindahkan ke DiagnosticsContext, sepuluh layar daftar diubah ke FlatList dengan performance props, komponen kartu dibungkus React.memo, dan filter dimemoisasi dengan useMemo serta useCallback. Setiap perubahan diverifikasi dengan typecheck dan test otomatis, lalu dibuktikan ulang melalui build web dan screenshot lintas peran. Untuk rilis, kami menambahkan ikon, konfigurasi EAS, poster, video bernarasi, evidence PDF, dan dokumentasi yang dapat direproduksi.
+Kami mulai dari pengukuran dan bukti: membaca laporan profiling Tahap 4, mengidentifikasi titik panas, lalu memperbaiki akar masalah. Log API dipindahkan ke DiagnosticsContext, sepuluh layar daftar diubah ke FlatList dengan performance props, komponen kartu dibungkus React.memo, dan filter dimemoisasi dengan useMemo serta useCallback. Setiap perubahan diverifikasi dengan typecheck dan test otomatis, lalu dibuktikan ulang melalui build web dan screenshot lintas peran. Untuk rilis, kami menambahkan ikon, konfigurasi EAS, membangun APK/AAB melalui EAS Build, men-deploy web ke GitHub Pages, mengunggah video publik ke YouTube, serta menyiapkan poster, evidence PDF, dan dokumentasi yang dapat direproduksi.
 
 ### Keputusan penting apa yang dibuat?
 
@@ -120,7 +120,7 @@ Keputusan penting pertama adalah mempertahankan dua mode transport API, mock dan
 
 ### Apa yang akan diperbaiki?
 
-Perbaikan berikutnya adalah membangun APK dan AAB melalui EAS, men-deploy web ke hosting HTTPS, dan menyediakan backend produksi dengan autentikasi serta basis data nyata. Saya juga akan meningkatkan coverage pengujian layar dan alur end-to-end, melakukan profiling pada perangkat fisik kelas menengah dan rendah, mengonfigurasi OAuth PKCE dan push notification secara penuh, serta menambahkan mode gelap, pembayaran daring, chat wali dan ustadz, dan dukungan multi-pesantren. Untuk publikasi, video demo perlu segera diunggah ke YouTube publik dan tautannya dilengkapi.
+Perbaikan berikutnya adalah menguji APK preview dan AAB production pada perangkat fisik, menyediakan backend produksi dengan autentikasi serta basis data nyata, dan mengonfigurasi OAuth PKCE dan push notification secara penuh. Saya juga akan meningkatkan coverage pengujian layar dan alur end-to-end, melakukan profiling pada perangkat fisik kelas menengah dan rendah, serta menambahkan mode gelap, pembayaran daring, chat wali dan ustadz, dan dukungan multi-pesantren. Untuk publikasi, video demo sudah tersedia publik di YouTube dan web final sudah live di GitHub Pages; langkah berikutnya adalah publikasi Play Store setelah UAT perangkat fisik.
 
 ---
 
@@ -142,9 +142,12 @@ Perbaikan berikutnya adalah membangun APK dan AAB melalui EAS, men-deploy web ke
 - Evidence PDF: `docs/evidence/EVIDENCE_TAHAP5.pdf`
 - Hasil test JSON: `docs/evidence/jest-results-tahap5.json`
 - Coverage: `docs/evidence/coverage/coverage-summary.json`
-- Web build final: `dist/` dan `release/IHSANKU-TAHAP5-WEB.zip`
+- Web demo publik: `https://ilhamantonika.github.io/`
+- APK preview: `https://github.com/IlhamAntonika/APP-IHSANKU/releases/download/v5.0.0/IHSANKU-TAHAP5-PREVIEW.apk`
+- AAB production: `https://github.com/IlhamAntonika/APP-IHSANKU/releases/download/v5.0.0/IHSANKU-TAHAP5-PRODUCTION.aab`
+- Video demo publik: `https://youtu.be/C-K-8oHC8kY`
+- Video teknis: `docs/video/DEMO_TAHAP5.mp4`
 - Poster: `docs/poster/POSTER_TAHAP5.png` dan `docs/poster/POSTER_TAHAP5.pdf`
-- Video demo: `docs/video/DEMO_TAHAP5.mp4` (unggah ke YouTube publik)
 - Repository: `https://github.com/IlhamAntonika/APP-IHSANKU`
 - Dokumentasi: `README.md`, `docs/RELEASE_NOTES_TAHAP_5.md`, `docs/OPTIMASI_TAHAP_5.md`, `docs/DEMO_VIDEO_TAHAP_5.md`, `docs/REFLEKSI_TAHAP_5.md`
 
@@ -152,11 +155,11 @@ Perbaikan berikutnya adalah membangun APK dan AAB melalui EAS, men-deploy web ke
 
 ## 5. Langkah Submit Kognova Tahap 5 (Hati-Hati)
 
-1. Unggah video `docs/video/DEMO_TAHAP5.mp4` ke YouTube sebagai **Publik** atau **Unlisted yang dapat diakses publik**, lalu salin tautannya ke kolom Link Eksternal.
+1. Video sudah diunggah publik: `https://youtu.be/C-K-8oHC8kY`; tempel tautan tersebut di kolom Link Eksternal.
 2. Centang kelima checklist.
 3. Salin kelima jawaban dari bagian 1 **satu per satu** dan pastikan tidak ada tanda pembanding lebih-kecil di dalam teks. Jika perlu menulis "kurang dari", tulis dengan kata.
 4. Isi lima kolom refleksi dari bagian 2.
-5. Unggah `docs/evidence/EVIDENCE_TAHAP5.pdf` (1,14 MB, sudah di bawah batas 2 MB).
+5. Unggah `docs/evidence/EVIDENCE_TAHAP5.pdf` (ukuran di bawah batas 2 MB).
 6. Simpan Job-Desk dan skor tim pada sesi terpisah, lalu kembali ke sesi jawaban.
 7. Kirim submission, lalu verifikasi melalui `GET /api/submissions?assignmentId=ASSIGNMENT_ID` (gunakan alat, bukan menebak dari tampilan).
 8. Jangan submit ulang jika status sudah `submitted`; cukup verifikasi.

@@ -132,19 +132,39 @@ export default function Tahap5LabScreen() {
           </View>
 
           <View style={styles.linkRow}>
+            <Text style={styles.linkLabel}>Web Demo Publik</Text>
+            <TouchableOpacity
+              style={styles.linkButton}
+              onPress={() => handleOpenUrl(TAHAP5_PUBLICATION.webUrl)}
+              accessibilityRole="link"
+              accessibilityLabel="Buka web demo IHSANKU"
+            >
+              <Text style={styles.linkButtonText}>Buka Web ›</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.linkRow}>
             <Text style={styles.linkLabel}>Video Demo YouTube</Text>
-            {TAHAP5_PUBLICATION.youtubeUrl ? (
-              <TouchableOpacity
-                style={styles.linkButton}
-                onPress={() => handleOpenUrl(TAHAP5_PUBLICATION.youtubeUrl)}
-                accessibilityRole="link"
-                accessibilityLabel="Buka video demo IHSANKU di YouTube"
-              >
-                <Text style={styles.linkButtonText}>Tonton Video ›</Text>
-              </TouchableOpacity>
-            ) : (
-              <StatusBadge label="Belum diisi" tone="warning" />
-            )}
+            <TouchableOpacity
+              style={styles.linkButton}
+              onPress={() => handleOpenUrl(TAHAP5_PUBLICATION.youtubeUrl)}
+              accessibilityRole="link"
+              accessibilityLabel="Buka video demo IHSANKU di YouTube"
+            >
+              <Text style={styles.linkButtonText}>Tonton Video ›</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.linkRow}>
+            <Text style={styles.linkLabel}>Rilis APK & AAB</Text>
+            <TouchableOpacity
+              style={styles.linkButton}
+              onPress={() => handleOpenUrl(TAHAP5_PUBLICATION.releaseUrl)}
+              accessibilityRole="link"
+              accessibilityLabel="Buka halaman rilis IHSANKU di GitHub"
+            >
+              <Text style={styles.linkButtonText}>Unduh Rilis ›</Text>
+            </TouchableOpacity>
           </View>
 
           <Text style={styles.artifactText}>Poster: {TAHAP5_PUBLICATION.posterPath}</Text>

@@ -133,10 +133,12 @@ Optimasi Tahap 5 diarahkan langsung pada ketiga temuan tersebut, ditambah pemant
 - `eas.json`: profil `development`, `preview` (APK), `production` (AAB, `autoIncrement`).
 - `package.json`: skrip `verify`, `export:web`, `build:android:preview`, `build:android:production`; `test:ci` menulis `docs/evidence/jest-results-tahap5.json`.
 - `npx expo export --platform web --output-dir dist` menghasilkan build statis 1,64 MB; arsip `release/IHSANKU-TAHAP5-WEB.zip`.
+- Web final live di https://ilhamantonika.github.io/ melalui GitHub Pages.
+- EAS project `@ilhamantonika/ihsanku-tahap-5` (`9cfe601a-c44b-4573-89bb-8d64b6f28542`); APK preview (90,55 MB, versionCode 5) dan AAB production (63,25 MB, versionCode 6) berhasil dibangun dan tersedia di GitHub Releases `v5.0.0`.
 
-**Dampak:** produk dapat didemokan sebagai web final dan siap dibangun menjadi APK/AAB melalui EAS Build.
+**Dampak:** produk dapat didemokan sebagai web final publik dan dipasang sebagai APK preview; AAB production siap untuk tahap Play Console.
 
-**Keterbatasan:** build APK/AAB tidak dijalankan di mesin lokal karena Android SDK/JDK tidak tersedia dan EAS Build memerlukan akun Expo.
+**Keterbatasan:** build APK/AAB dilakukan melalui EAS Build cloud karena Android SDK/JDK tidak tersedia di mesin lokal; pengujian perangkat fisik belum dilakukan.
 
 ---
 
@@ -147,8 +149,10 @@ Optimasi Tahap 5 diarahkan langsung pada ketiga temuan tersebut, ditambah pemant
 | `npm run typecheck` | 0 error |
 | `npm test` | 24 suite / 135 test lulus |
 | `npm run test:coverage` | statement 66,30%; line 66,89%; function 55,33%; branch 51,94% |
-| `npx expo export --platform web` | sukses, `dist/` 1,64 MB |
-| Uji web lima peran (Edge headless) | login, dashboard, daftar, Lab T3/T4/T5 berjalan tanpa error konsol |
+| `npx expo export --platform web` | sukses, `dist/` 1,64 MB; live di https://ilhamantonika.github.io/ |
+| `eas build -p android --profile preview` | sukses, APK 90,55 MB (versionCode 5) |
+| `eas build -p android --profile production` | sukses, AAB 63,25 MB (versionCode 6) |
+| Uji web lima peran (Edge headless) | login, dashboard, daftar, Lab T3/T4/T5 dan Riwayat Pembayaran berjalan tanpa error konsol |
 | Uji karakter Kognova | jawaban Tahap 5 tidak memuat tanda pembanding lebih-kecil |
 
 **Perintah reproduksi:**
@@ -165,8 +169,8 @@ npm run export:web
 
 ## 5. Rekomendasi Lanjutan
 
-1. **Build Android:** jalankan `eas build -p android --profile preview` setelah login Expo, lalu uji APK pada perangkat fisik.
-2. **Deploy web:** unggah `dist/` ke hosting HTTPS (Vercel, Netlify, Cloudflare Pages, atau server kampus).
+1. **Uji Android:** pasang APK preview di perangkat fisik, lakukan UAT lima peran, lalu siapkan unggah AAB ke Play Console.
+2. **Deploy web:** web sudah live di GitHub Pages; hosting kampus atau domain kustom dapat dipertimbangkan untuk produksi.
 3. **Backend produksi:** aktifkan mode `remote` dengan API HTTPS, OAuth PKCE, dan EAS Project ID.
 4. **Virtualisasi lanjutan:** bila data pesantren mencapai ribuan baris, pertimbangkan `FlashList` dan pagination server.
 5. **Pengukuran lanjutan:** gunakan React DevTools Profiler dan Android Studio Profiler pada perangkat fisik untuk membandingkan jumlah commit sebelum dan sesudah optimasi.

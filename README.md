@@ -19,9 +19,9 @@
 
 Project **APP-IHSANKU-TAHAP-5** merupakan kelanjutan langsung dari **APP-IHSANKU-TAHAP-4** dengan mempertahankan 100% identitas visual Emerald Green (`#065F46`), lima role pengguna (**Ustadz, Musyrif, Wali Santri, Pimpinan, Santri**), 36+ layar, Interactive Onboarding, tujuh kondisi offline, REST API Client + JWT/OAuth PKCE, LBS & sensor, telephony, notifikasi, lifecycle, serta seluruh pengujian dan audit Tahap 4. Tahap 5 berfokus pada **produk akhir, optimasi, rilis, dan publikasi**:
 
-1. **APK/Web final:** web build statis v5.0.0 di `dist/` dan arsip `release/IHSANKU-TAHAP5-WEB.zip`; konfigurasi EAS siap untuk APK (preview) dan AAB (production).
-2. **Source code dan release:** versi `5.0.0`, ikon aplikasi, favicon, `eas.json`, release notes, changelog, dan source code lengkap.
-3. **Demo video:** `docs/video/DEMO_TAHAP5.mp4` (3:25, 1080p, narasi Bahasa Indonesia) + panduan unggah YouTube di `docs/DEMO_VIDEO_TAHAP_5.md`.
+1. **APK/Web final:** web build statis v5.0.0 live di **https://ilhamantonika.github.io/** dan arsip `release/IHSANKU-TAHAP5-WEB.zip`; APK preview dan AAB production sudah dibangun melalui EAS Build dan tersedia di **GitHub Releases v5.0.0**.
+2. **Source code dan release:** repository **https://github.com/IlhamAntonika/APP-IHSANKU**, versi `5.0.0`, ikon aplikasi, favicon, `eas.json`, release notes, changelog, tag `v5.0.0`, dan aset APK/AAB.
+3. **Demo video:** video publikasi 1:56 sudah publik di **https://youtu.be/C-K-8oHC8kY**; video teknis 3:27 tersedia di `docs/video/DEMO_TAHAP5.mp4` + panduan di `docs/DEMO_VIDEO_TAHAP_5.md`.
 4. **Poster/dokumentasi:** `docs/poster/POSTER_TAHAP5.png` dan `.pdf`, `docs/DOKUMENTASI_SINGKAT_TAHAP_5.md`, `docs/OPTIMASI_TAHAP_5.md`.
 5. **Refleksi dan ringkasan publikasi:** `docs/REFLEKSI_TAHAP_5.md` dan `docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`.
 
@@ -50,7 +50,8 @@ APP-IHSANKU-TAHAP-5/
 ├── jest.setup.ts
 ├── assets/                                    # icon.png, adaptive-icon.png, favicon.png
 ├── release/
-│   └── IHSANKU-TAHAP5-WEB.zip                 # Arsip web build final
+│   ├── IHSANKU-TAHAP5-WEB.zip                 # Arsip web build final
+│   └── (APK preview + AAB production)         # Diunggah ke GitHub Releases v5.0.0, tidak di-commit
 ├── dist/                                      # Web build final (gitignored, hasil export:web)
 ├── __tests__/                                 # 24 suite / 135 test otomatis
 │   ├── api/ auth/ offline/ device/ communication/ lifecycle/ repositories/
@@ -149,7 +150,7 @@ APP-IHSANKU-TAHAP-5/
 - [`docs/DEMO_VIDEO_TAHAP_5.md`](docs/DEMO_VIDEO_TAHAP_5.md) — storyboard, naskah, panduan unggah YouTube
 - [`docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`](docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md) — 5 jawaban, refleksi, job-desk, panduan submit
 - [`docs/poster/POSTER_TAHAP5.png`](docs/poster/POSTER_TAHAP5.png) dan `.pdf` — poster produk akhir
-- [`docs/video/DEMO_TAHAP5.mp4`](docs/video/DEMO_TAHAP5.mp4) — video demo bernarasi
+- [`docs/video/DEMO_TAHAP5.mp4`](docs/video/DEMO_TAHAP5.mp4) — video teknis bernarasi; video publikasi YouTube: https://youtu.be/C-K-8oHC8kY
 - [`docs/evidence/EVIDENCE_TAHAP5.pdf`](docs/evidence/EVIDENCE_TAHAP5.pdf) — evidence submission Kognova
 - [`docs/evidence/`](docs/evidence/) — log Jest, hasil JSON, coverage, ringkasan
 - [`docs/screenshots/`](docs/screenshots/) — screenshot asli lima peran & Lab T3/T4/T5
@@ -172,19 +173,28 @@ Dokumentasi Tahap 2–4 sebelumnya tetap dipertahankan pada folder `docs/`.
 | Audit keamanan | **8 kontrol lulus, skor 100/100** (mode mock) |
 | Audit aksesibilitas | **14 pemeriksaan otomatis lulus, skor 100/100** |
 | Web build | **1,64 MB** (69 berkas, sebelum kompresi); arsip **0,48 MB** |
+| APK preview | **90,55 MB** (EAS Build, versionCode 5, Android) |
+| AAB production | **63,25 MB** (EAS Build, versionCode 6, Android) |
 | Checklist rilis | **5 / 5** |
+
+**Web publik:** https://ilhamantonika.github.io/  
+**Video demo publik:** https://youtu.be/C-K-8oHC8kY  
+**Rilis APK/AAB:** https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0
 
 ---
 
 ## 6. Kesiapan Rilis & Keterbatasan
 
-**Siap:** web final, source code, ikon, konfigurasi EAS, test, audit, poster, video demo, evidence PDF, dan dokumentasi.
+**Siap:** web final publik, APK preview, AAB production, source code, ikon, konfigurasi EAS, test, audit, poster, video demo publik, evidence PDF, dan dokumentasi.
 
-**Langkah berikutnya:** build APK/AAB melalui EAS, deploy web ke hosting HTTPS, siapkan backend produksi, konfigurasi OAuth PKCE dan push notification, unggah video ke YouTube publik, serta uji perangkat fisik. Detail rencana ada di `docs/REFLEKSI_TAHAP_5.md` dan `docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`.
+**Langkah berikutnya:** pasang APK preview dan uji perangkat fisik, siapkan backend produksi, konfigurasi OAuth PKCE dan push notification, unggah AAB ke Play Console, serta tingkatkan coverage dan pengujian end-to-end. Detail rencana ada di `docs/REFLEKSI_TAHAP_5.md` dan `docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`.
 
 ---
 
 ## 7. Tautan
 
 - Repository: `https://github.com/IlhamAntonika/APP-IHSANKU`
-- Video demo: unggah `docs/video/DEMO_TAHAP5.mp4` ke YouTube publik lalu tempel tautannya di Kognova dan `constants/tahap5Data.ts`.
+- Web demo: `https://ilhamantonika.github.io/`
+- Rilis APK/AAB: `https://github.com/IlhamAntonika/APP-IHSANKU/releases/tag/v5.0.0`
+- Video demo publik: `https://youtu.be/C-K-8oHC8kY`
+- Video teknis repo: `docs/video/DEMO_TAHAP5.mp4`
