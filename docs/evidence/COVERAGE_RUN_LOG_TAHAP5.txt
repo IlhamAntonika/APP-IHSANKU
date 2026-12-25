@@ -1,0 +1,64 @@
+
+> ihsanku-tahap-5@5.0.0 test:coverage
+> jest --runInBand --coverage --coverageReporters=text --coverageReporters=json-summary
+
+----------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                       
+----------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------
+All files                   |    66.3 |    51.94 |   55.33 |   66.89 |                                                                         
+ components/cards           |   46.66 |     8.33 |      10 |   46.66 |                                                                         
+  AppCards.tsx              |   46.66 |     8.33 |      10 |   46.66 | 31-38,92-99,133-150,176                                                 
+ components/common          |       0 |        0 |       0 |       0 |                                                                         
+  OfflineSyncBanner.tsx     |       0 |        0 |       0 |       0 | 12-227                                                                  
+  StateViews.tsx            |       0 |        0 |       0 |       0 | 14-105                                                                  
+ components/forms           |   92.85 |    70.37 |   83.33 |   92.85 |                                                                         
+  AppForms.tsx              |   92.85 |    70.37 |   83.33 |   92.85 | 135                                                                     
+ components/navigation      |       0 |        0 |       0 |       0 |                                                                         
+  AppHeader.tsx             |       0 |        0 |       0 |       0 | 24-113                                                                  
+  RoleBottomNav.tsx         |       0 |        0 |       0 |       0 | 15-113                                                                  
+ components/onboarding      |       0 |        0 |       0 |       0 |                                                                         
+  InteractiveOnboarding.tsx |       0 |        0 |       0 |       0 | 19-143                                                                  
+ config                     |    62.5 |    57.69 |      50 |   57.14 |                                                                         
+  env.ts                    |    62.5 |    57.69 |      50 |   57.14 | 10-11,16-17,52,56                                                       
+ services                   |   93.33 |      100 |     100 |   92.85 |                                                                         
+  storageService.ts         |   93.33 |      100 |     100 |   92.85 | 33                                                                      
+ services/accessibility     |   97.43 |       75 |     100 |   97.22 |                                                                         
+  accessibilityAudit.ts     |   97.43 |       75 |     100 |   97.22 | 63                                                                      
+ services/api               |   57.14 |    49.47 |   41.93 |   58.47 |                                                                         
+  endpoints.ts              |   11.11 |      100 |       0 |   11.11 | 16-63                                                                   
+  httpClient.ts             |   83.06 |    68.53 |      60 |   85.21 | 47,58-61,100,176,189,212-216,249,350-362                                
+  mockApiAdapter.ts         |   42.32 |    40.81 |   37.93 |    43.5 | 176,181-189,211-243,312,327,341,346-360,376,380-400,405,409-430,463-673 
+ services/auth              |   79.24 |    70.12 |      84 |   79.72 |                                                                         
+  authService.ts            |    92.3 |    81.25 |     100 |   94.28 | 51-52                                                                   
+  oauthService.ts           |       0 |        0 |       0 |       0 | 6-97                                                                    
+  tokenStorage.ts           |    90.9 |    80.39 |     100 |   92.39 | 51,61,69,76,135,217,228                                                 
+ services/communication     |   64.81 |    55.22 |   58.82 |    64.7 |                                                                         
+  notificationService.ts    |   53.42 |    46.15 |   46.15 |   52.23 | 55,66-67,85,96-132,169-207                                              
+  telephonyService.ts       |   88.57 |    67.85 |     100 |   88.57 | 60,75,87,100                                                            
+ services/device            |   80.48 |    81.81 |   72.22 |      80 |                                                                         
+  locationService.ts        |   88.37 |       75 |     100 |   89.47 | 56-58,67-69                                                             
+  sensorService.ts          |   71.79 |      100 |   61.53 |   70.27 | 27,40-41,52-55,77-80                                                    
+ services/lifecycle         |     100 |    69.23 |     100 |     100 |                                                                         
+  lifecycleService.ts       |     100 |    69.23 |     100 |     100 | 24-28,39-40                                                             
+ services/offline           |   89.28 |    63.88 |      75 |   90.74 |                                                                         
+  networkMonitor.ts         |   86.66 |    66.66 |   66.66 |   86.66 | 47,53                                                                   
+  syncQueueManager.ts       |   90.24 |    63.33 |   83.33 |    92.3 | 44,59-60                                                                
+ services/performance       |   56.14 |    31.25 |   65.62 |    54.2 |                                                                         
+  performanceMonitor.ts     |   56.14 |    31.25 |   65.62 |    54.2 | 75,79-82,86-90,146-198,212-226,321                                      
+ services/repositories      |   33.33 |      100 |   31.25 |   33.33 |                                                                         
+  ihsankuRepository.ts      |   33.33 |      100 |   31.25 |   33.33 | 103-115,132-191,200-208                                                 
+ services/security          |   95.52 |    72.36 |    90.9 |   96.61 |                                                                         
+  securityAudit.ts          |   95.52 |    72.36 |    90.9 |   96.61 | 253-255                                                                 
+ types/api                  |   84.84 |    96.96 |   55.88 |     100 |                                                                         
+  common.ts                 |     100 |      100 |     100 |     100 |                                                                         
+  parsers.ts                |   80.76 |    94.73 |   51.61 |     100 | 120                                                                     
+ utils                      |     100 |      100 |     100 |     100 |                                                                         
+  formatters.ts             |     100 |      100 |     100 |     100 |                                                                         
+  urlSafety.ts              |     100 |      100 |     100 |     100 |                                                                         
+----------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------
+
+Test Suites: 24 passed, 24 total
+Tests:       135 passed, 135 total
+Snapshots:   0 total
+Time:        7.223 s
+Ran all test suites.

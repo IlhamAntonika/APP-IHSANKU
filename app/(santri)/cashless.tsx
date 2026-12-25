@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { formatRupiah } from '../../utils/formatters';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
@@ -27,18 +28,27 @@ export default function SantriCashlessScreen() {
         fallbackRoute="/(santri)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.balanceBanner}>
-          <Text style={styles.balanceLabel}>Saldo Kartu Digital Aktif</Text>
-          <Text style={styles.balanceValue}>{formatRupiah(me.cashlessBalance)}</Text>
-          <Text style={styles.limitText}>
-            Batas Belanja Harian Kantin: {formatRupiah(me.dailyLimit)} / hari
-          </Text>
-        </View>
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={cashlessTransactions}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <>
+            <View style={styles.balanceBanner}>
+              <Text style={styles.balanceLabel}>Saldo Kartu Digital Aktif</Text>
+              <Text style={styles.balanceValue}>{formatRupiah(me.cashlessBalance)}</Text>
+              <Text style={styles.limitText}>
+                Batas Belanja Harian Kantin: {formatRupiah(me.dailyLimit)} / hari
+              </Text>
+            </View>
 
-        <Text style={styles.sectionTitle}>Riwayat Transaksi Kantin & Koperasi</Text>
-        {cashlessTransactions.map((tx) => (
-          <View key={tx.id} style={styles.txCard}>
+            <Text style={styles.sectionTitle}>Riwayat Transaksi Kantin & Koperasi</Text>
+          </>
+        }
+        renderItem={({ item: tx }) => (
+          <View style={styles.txCard}>
             <View style={styles.topRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.merchant}>{tx.merchant}</Text>
@@ -50,14 +60,12 @@ export default function SantriCashlessScreen() {
                   label={`${tx.type === 'Kredit' ? '+' : '-'}${formatRupiah(tx.amount)}`}
                   tone={tx.type === 'Kredit' ? 'success' : 'info'}
                 />
-                <Text style={styles.afterBalance}>
-                  Sisa: {formatRupiah(tx.balanceAfter)}
-                </Text>
+                <Text style={styles.afterBalance}>Sisa: {formatRupiah(tx.balanceAfter)}</Text>
               </View>
             </View>
           </View>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="santri" />
     </SafeAreaView>
@@ -68,6 +76,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

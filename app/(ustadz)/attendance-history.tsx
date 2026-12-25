@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { SegmentedTabs } from '../../components/forms/AppForms';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
 
@@ -17,8 +18,9 @@ export default function UstadzAttendanceHistoryScreen() {
   const { attendances } = useApp();
   const [filterCat, setFilterCat] = useState('Semua');
 
-  const filtered = attendances.filter(
-    (a) => filterCat === 'Semua' || a.category === filterCat
+  const filtered = useMemo(
+    () => attendances.filter((a) => filterCat === 'Semua' || a.category === filterCat),
+    [attendances, filterCat]
   );
 
   return (
@@ -30,14 +32,20 @@ export default function UstadzAttendanceHistoryScreen() {
         fallbackRoute="/(ustadz)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <SegmentedTabs
-          options={['Semua', 'Halaqah', 'Diniyah', 'Formal']}
-          selected={filterCat}
-          onSelect={setFilterCat}
-        />
-
-        {filtered.map((item) => {
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={filtered}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <SegmentedTabs
+            options={['Semua', 'Halaqah', 'Diniyah', 'Formal']}
+            selected={filterCat}
+            onSelect={setFilterCat}
+          />
+        }
+        renderItem={({ item }) => {
           const tone =
             item.status === 'Hadir'
               ? 'success'
@@ -45,7 +53,7 @@ export default function UstadzAttendanceHistoryScreen() {
               ? 'error'
               : 'warning';
           return (
-            <View key={item.id} style={styles.card}>
+            <View style={styles.card}>
               <View style={styles.topRow}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.studentName}>{item.studentName}</Text>
@@ -64,8 +72,8 @@ export default function UstadzAttendanceHistoryScreen() {
               </Text>
             </View>
           );
-        })}
-      </ScrollView>
+        }}
+      />
 
       <RoleBottomNav role="ustadz" />
     </SafeAreaView>
@@ -76,6 +84,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

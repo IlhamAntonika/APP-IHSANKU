@@ -1,0 +1,9 @@
+
+> ihsanku-tahap-5@5.0.0 test
+> jest --runInBand --silent
+
+
+Test Suites: 24 passed, 24 total
+Tests:       135 passed, 135 total
+Snapshots:   0 total
+Time:        5.677 s, estimated 7 s

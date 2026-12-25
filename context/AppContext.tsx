@@ -33,12 +33,11 @@ import {
   INITIAL_PATROL_LOGS,
 } from '../data/mockData';
 import { ApiTransportMode } from '../config/env';
-import { ApiError, ApiRequestLog, MockFailureMode } from '../types/api/common';
+import { ApiError, MockFailureMode } from '../types/api/common';
 import {
   getApiTransportMode,
   registerUnauthorizedHandler,
   setApiTransportMode,
-  subscribeApiRequestLogs,
 } from '../services/api/httpClient';
 import { getMockFailureMode, setMockFailureMode } from '../services/api/mockApiAdapter';
 import { API_ENDPOINTS } from '../services/api/endpoints';
@@ -110,7 +109,6 @@ interface AppContextType {
   switchApiTransportMode: (mode: ApiTransportMode) => void;
   mockFailureMode: MockFailureMode;
   setMockFailure: (mode: MockFailureMode) => void;
-  apiLogs: ApiRequestLog[];
   isLoadingApiData: boolean;
   apiDataError: string | null;
   refreshDataFromApi: () => Promise<void>;
@@ -227,7 +225,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [mockFailureMode, setMockFailureModeState] = useState<MockFailureMode>(
     getMockFailureMode()
   );
-  const [apiLogs, setApiLogs] = useState<ApiRequestLog[]>([]);
   const [isLoadingApiData, setIsLoadingApiData] = useState<boolean>(false);
   const [apiDataError, setApiDataError] = useState<string | null>(null);
 
@@ -398,10 +395,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let mounted = true;
     NotificationService.configureForegroundHandler();
 
-    const unsubLogs = subscribeApiRequestLogs((logs) => {
-      if (mounted) setApiLogs(logs);
-    });
-
     registerUnauthorizedHandler(() => {
       if (mounted) {
         setCurrentUser(null);
@@ -513,7 +506,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     return () => {
       mounted = false;
-      unsubLogs();
       unsubNet();
       unsubLifecycle();
       SensorService.stopAllActiveSensors();
@@ -1320,7 +1312,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         switchApiTransportMode,
         mockFailureMode,
         setMockFailure,
-        apiLogs,
         isLoadingApiData,
         apiDataError,
         refreshDataFromApi,

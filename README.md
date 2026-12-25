@@ -1,84 +1,99 @@
 # IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri
-**Tugas Besar Mata Kuliah Pemrograman Mobile — Tahap 4: Testing dan Profiling**  
+
+**Tugas Besar Mata Kuliah Pemrograman Mobile — Tahap 5: Final Product, Optimasi, dan Reflection (Proyek PjBL)**  
 **Program Studi S-1 Informatika — Fakultas Teknik — Universitas Muhammadiyah Malang (UMM)**
 
 ### Tim Pengembang (Kelompok Tim Abu)
-| Nama Mahasiswa | NIM |
-| :--- | :--- |
-| **Muhammad Fayyad Hudzaqi** | `202410370110450` |
-| **Ilham Antonika Wijaya** *(Ketua)* | `202410370110452` |
-| **Abu Bakar Hadun** | `202410370110477` |
-| **Abid Abdullah Ghani** | `202410370110485` |
-| **Rifat Akmal Setianto** | `202410370110494` |
+| Nama Mahasiswa | NIM | Peran |
+| :--- | :--- | :--- |
+| **Ilham Antonika Wijaya** | `202410370110452` | Ketua |
+| **Muhammad Fayyad Hudzaqi** | `202410370110450` | Anggota |
+| **Abu Bakar Hadun** | `202410370110477` | Anggota |
+| **Abid Abdullah Ghani** | `202410370110485` | Anggota |
+
+*(Daftar anggota mengikuti grup Kognova Tahap 5. Dokumentasi Tahap 4 sebelumnya juga mencantumkan Rifat Akmal Setianto sebagai kontributor Tahap 4.)*
 
 ---
 
-## 1. Ringkasan Pengembangan Tahap 3 → Tahap 4
+## 1. Ringkasan Pengembangan Tahap 4 → Tahap 5
 
-Project **APP-IHSANKU-TAHAP-4** merupakan kelanjutan langsung dari **APP-IHSANKU-TAHAP-3** dengan mempertahankan 100% identitas visual Emerald Green (`#065F46`), 5 role pengguna (**Ustadz, Musyrif, Wali Santri, Pimpinan, Santri**), 36+ screen, *Interactive Onboarding*, 7 kondisi offline, REST API Client + JWT/OAuth PKCE, LBS & sensor, telephony, notifikasi, dan lifecycle. Tahap 4 berfokus pada **mutu perangkat lunak** melalui 5 checklist wajib:
+Project **APP-IHSANKU-TAHAP-5** merupakan kelanjutan langsung dari **APP-IHSANKU-TAHAP-4** dengan mempertahankan 100% identitas visual Emerald Green (`#065F46`), lima role pengguna (**Ustadz, Musyrif, Wali Santri, Pimpinan, Santri**), 36+ layar, Interactive Onboarding, tujuh kondisi offline, REST API Client + JWT/OAuth PKCE, LBS & sensor, telephony, notifikasi, lifecycle, serta seluruh pengujian dan audit Tahap 4. Tahap 5 berfokus pada **produk akhir, optimasi, rilis, dan publikasi**:
 
-1. **Test Case dan Hasil Uji:** 22 suite Jest + jest-expo dengan **129 test otomatis yang seluruhnya lulus** mencakup unit, integrasi API, UI/component, async, keamanan, dan aksesibilitas. Hasil eksekusi tersimpan di `docs/evidence/`.
-2. **Bug/Perbaikan Tercatat:** 7 bug nyata ditemukan, diperbaiki, dan diverifikasi (detail pada `docs/BUG_TRACKER_TAHAP_4.md` dan Lab T4).
-3. **API/UI/Async Testing:** Pengujian REST API (mock & remote fetch), retry/backoff, timeout `AbortController`, auto-refresh 401 single-flight, antrean offline + idempotency + konflik 409, pengujian komponen dengan React Native Testing Library, serta pengujian async dengan fake timers.
-4. **Profiling Report:** Instrumentasi `services/performance/performanceMonitor.ts` (frame rate, React Profiler, task CPU, heap JS) + dashboard interaktif `Lab T4` + panduan Android Studio Profiler/adb `gfxinfo`/`batterystats`; laporan pada `docs/PROFILING_REPORT_TAHAP_4.md`.
-5. **Validasi Keamanan dan Aksesibilitas:** Audit keamanan otomatis (HTTPS enforcement, redaksi token, sanitasi URL, validasi input, pemisahan SecureStore/AsyncStorage) dan audit aksesibilitas WCAG 2.1 (kontras terukur, target sentuh ≥44/48 dp, role/label/state), dengan perbaikan nyata pada komponen UI.
+1. **APK/Web final:** web build statis v5.0.0 di `dist/` dan arsip `release/IHSANKU-TAHAP5-WEB.zip`; konfigurasi EAS siap untuk APK (preview) dan AAB (production).
+2. **Source code dan release:** versi `5.0.0`, ikon aplikasi, favicon, `eas.json`, release notes, changelog, dan source code lengkap.
+3. **Demo video:** `docs/video/DEMO_TAHAP5.mp4` (3:25, 1080p, narasi Bahasa Indonesia) + panduan unggah YouTube di `docs/DEMO_VIDEO_TAHAP_5.md`.
+4. **Poster/dokumentasi:** `docs/poster/POSTER_TAHAP5.png` dan `.pdf`, `docs/DOKUMENTASI_SINGKAT_TAHAP_5.md`, `docs/OPTIMASI_TAHAP_5.md`.
+5. **Refleksi dan ringkasan publikasi:** `docs/REFLEKSI_TAHAP_5.md` dan `docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`.
 
-### Perubahan Utama Tahap 4
-- **Infrastruktur pengujian:** `jest-expo`, `jest` 30, `@testing-library/react-native` 14, `test-renderer`, konfigurasi coverage & evidence.
-- **Halaman baru:** `app/(shared)/tahap4-lab.tsx` — pusat pengujian & profiling interaktif.
-- **Service baru:** `services/performance/performanceMonitor.ts`, `services/security/securityAudit.ts`, `services/accessibility/accessibilityAudit.ts`, `utils/urlSafety.ts`.
-- **Hardening:** penolakan transport HTTP non-lokal pada mode remote, redaksi `X-Api-Key`, perbaikan target sentuh header/chip, penambahan role/label/state aksesibilitas.
-- **Dependency baru:** `expo-battery` untuk pembacaan status baterai nyata pada Lab T4.
+### Perubahan Utama Tahap 5
+
+- **OPT-01 — Pemisahan `DiagnosticsContext`:** log API tidak lagi memperbarui `AppContext`, sehingga layar domain tidak ikut dirender ulang saat aktivitas jaringan terjadi.
+- **OPT-02 — `FlatList` pada 10 layar daftar:** `students`, `attendance-history`, `tahfidz-history`, `notifications`, `payments`, `payment-history`, `permissions`, `permission-history`, `cashless`, dan `library` memakai `LIST_PERF_PROPS`.
+- **OPT-03 — `React.memo`:** `RoleProfileCard`, `QuickMenuGrid`, `MetricSummaryRow`, `GradeCircleBadge`, dan `StatusBadge` dibungkus `React.memo`.
+- **OPT-04 — `useMemo` / `useCallback`:** filter daftar dan handler navigasi dimemoisasi; baris `StudentRow` dibungkus `React.memo`.
+- **OPT-05 — Rilis:** versi 5.0.0, ikon aplikasi, favicon, `eas.json`, web build final, dan arsip rilis.
+- **Halaman baru:** `app/(shared)/tahap5-lab.tsx` — pusat informasi final product, optimasi, rilis, publikasi, storyboard video, dan kontribusi tim.
+- **Test baru:** `__tests__/context/diagnosticsContext.test.tsx` dan `__tests__/constants/tahap5Data.test.ts`.
 
 ---
 
-## 2. Struktur Direktori Terbaru (`APP-IHSANKU-TAHAP-4`)
+## 2. Struktur Direktori Terbaru (`APP-IHSANKU-TAHAP-5`)
 
 ```text
-APP-IHSANKU-TAHAP-4/
+APP-IHSANKU-TAHAP-5/
 ├── .gitignore
 ├── .env.example
-├── app.json
-├── package.json
+├── app.json                                   # v5.0.0, slug ihsanku-tahap-5, ikon, favicon
+├── eas.json                                   # Profil development, preview (APK), production (AAB)
+├── package.json                               # v5.0.0 + skrip verify/export/build
 ├── tsconfig.json
-├── jest.setup.ts                              # Mock modul native Expo untuk pengujian
-├── __tests__/                                 # 22 suite / 129 test otomatis
-│   ├── api/                                   # httpClient, mockApiAdapter, parsers, common
-│   ├── auth/                                  # authService, tokenStorage
-│   ├── offline/                               # syncQueueManager, networkMonitor
-│   ├── device/                                # locationService, sensorService
-│   ├── communication/                         # telephonyService, notificationService
-│   ├── lifecycle/                             # lifecycleService
-│   ├── repositories/                          # ihsankuRepository
-│   ├── performance/                           # performanceMonitor
-│   ├── security/                              # securityAudit
-│   ├── accessibility/                         # accessibilityAudit
-│   ├── components/                            # AppForms, StatusBadge (UI + a11y)
-│   ├── services/                              # storageService
-│   └── utils/                                 # formatters, urlSafety
+├── jest.setup.ts
+├── assets/                                    # icon.png, adaptive-icon.png, favicon.png
+├── release/
+│   └── IHSANKU-TAHAP5-WEB.zip                 # Arsip web build final
+├── dist/                                      # Web build final (gitignored, hasil export:web)
+├── __tests__/                                 # 24 suite / 135 test otomatis
+│   ├── api/ auth/ offline/ device/ communication/ lifecycle/ repositories/
+│   ├── performance/ security/ accessibility/ services/ utils/
+│   ├── components/                            # AppForms, StatusBadge
+│   ├── constants/tahap5Data.test.ts           # Baru Tahap 5
+│   └── context/diagnosticsContext.test.tsx    # Baru Tahap 5
 ├── config/env.ts
 ├── types/api/                                 # common, dto, parsers
 ├── services/
-│   ├── api/                                   # endpoints, httpClient (+HTTPS guard), mockApiAdapter
-│   ├── auth/                                  # tokenStorage, authService, oauthService
-│   ├── repositories/                          # ihsankuRepository
-│   ├── offline/                               # networkMonitor, syncQueueManager
-│   ├── device/                                # locationService, sensorService
-│   ├── communication/                         # telephonyService, notificationService
-│   ├── lifecycle/                             # lifecycleService
-│   ├── performance/                           # performanceMonitor.ts (Baru Tahap 4)
-│   ├── security/                              # securityAudit.ts (Baru Tahap 4)
-│   └── accessibility/                         # accessibilityAudit.ts (Baru Tahap 4)
+│   ├── api/ auth/ repositories/ offline/ device/ communication/ lifecycle/
+│   ├── performance/ security/ accessibility/
+├── context/
+│   ├── AppContext.tsx                         # Tanpa apiLogs (Tahap 5)
+│   └── DiagnosticsContext.tsx                 # Baru Tahap 5
 ├── app/
-│   ├── (shared)/tahap3-lab.tsx                # Lab Tahap 3 (dipertahankan)
-│   ├── (shared)/tahap4-lab.tsx                # Lab Tahap 4 (Baru: testing & profiling)
+│   ├── (shared)/tahap3-lab.tsx                # Memakai useDiagnostics()
+│   ├── (shared)/tahap4-lab.tsx                # Memakai useDiagnostics()
+│   ├── (shared)/tahap5-lab.tsx                # Baru Tahap 5
 │   └── ... (seluruh 36+ screen 5 role dipertahankan)
-├── components/                                # AppHeader (+ Lab T4), OfflineSyncBanner, dll.
-├── constants/tahap4Data.ts                    # Snapshot hasil uji, bug, ambang profiling
-├── context/AppContext.tsx
+├── components/
+│   ├── cards/AppCards.tsx                     # React.memo pada 5 komponen
+│   ├── common/listConfig.ts                   # Baru Tahap 5: LIST_PERF_PROPS
+│   ├── navigation/AppHeader.tsx               # Tombol Lab T5
+│   └── ...
+├── constants/
+│   ├── tahap4Data.ts
+│   └── tahap5Data.ts                          # Baru Tahap 5
 ├── data/mockData.ts
-├── docs/                                      # Dokumentasi Tahap 2–4
-└── docs/evidence/                             # Log Jest, hasil JSON, coverage, ringkasan
+├── docs/
+│   ├── PENGUMPULAN_KOGNOVA_TAHAP_5.md         # Jawaban, refleksi, job-desk, panduan submit
+│   ├── OPTIMASI_TAHAP_5.md                    # Laporan optimasi
+│   ├── RELEASE_NOTES_TAHAP_5.md
+│   ├── CHANGELOG_TAHAP_5.md
+│   ├── REFLEKSI_TAHAP_5.md
+│   ├── DOKUMENTASI_SINGKAT_TAHAP_5.md
+│   ├── DEMO_VIDEO_TAHAP_5.md
+│   ├── poster/POSTER_TAHAP5.png|.pdf
+│   ├── video/DEMO_TAHAP5.mp4
+│   ├── screenshots/                           # 16 screenshot lima peran & Lab T3/T4/T5
+│   ├── evidence/                              # EVIDENCE_TAHAP5.pdf, JSON test, coverage, log
+│   └── ... (dokumentasi Tahap 2–4 dipertahankan)
+└── README.md
 ```
 
 ---
@@ -87,7 +102,7 @@ APP-IHSANKU-TAHAP-4/
 
 1. **Masuk ke direktori project dan instal dependency:**
    ```bash
-   cd APP-IHSANKU-TAHAP-4
+   cd APP-IHSANKU-TAHAP-5
    npm install
    ```
 2. **Salin template environment variable:**
@@ -98,49 +113,78 @@ APP-IHSANKU-TAHAP-4/
 3. **Verifikasi TypeScript & menjalankan pengujian:**
    ```bash
    npm run typecheck
-   npm test                 # 129 test, 22 suite
-   npm run test:coverage    # + laporan coverage di docs/evidence/coverage
-   npm run test:ci          # + docs/evidence/jest-results.json
+   npm test                 # 135 test, 24 suite
+   npm run test:coverage    # laporan coverage di docs/evidence/coverage
+   npm run test:ci          # docs/evidence/jest-results-tahap5.json
+   npm run verify           # typecheck + test sekaligus
    ```
 4. **Jalankan Expo Development Server:**
    ```bash
    npx expo start
    ```
-5. **Pengujian di perangkat:**
-   - Buka aplikasi via **Expo Go** pada perangkat fisik Android/iOS.
-   - Ketuk **`Lab T4`** pada App Header (atau menu Lab Tahap 4 di dashboard Musyrif) untuk:
-     - melihat ringkasan hasil test otomatis & coverage;
-     - sampling frame rate, React Profiler, task CPU, heap, dan status baterai;
-     - menjalankan audit keamanan & aksesibilitas secara langsung;
-     - membaca daftar bug/perbaikan serta panduan profiling perangkat.
-   - Lab Tahap 3 tetap dapat dibuka melalui tombol di dalam Lab T4.
+5. **Build web final:**
+   ```bash
+   npm run export:web       # menghasilkan dist/
+   npx serve dist           # atau: python -m http.server 8787 --directory dist
+   ```
+6. **Build Android melalui EAS (memerlukan akun Expo):**
+   ```bash
+   npm run build:android:preview     # APK internal
+   npm run build:android:production  # AAB production
+   ```
+7. **Pengujian di perangkat / web:**
+   - Buka aplikasi via **Expo Go** pada perangkat fisik Android/iOS, atau buka web build di browser.
+   - Ketuk **`Lab T5`** pada App Header (atau menu Lab Tahap 5 di dashboard Musyrif) untuk melihat checklist rilis, optimasi, publikasi, dan tautan Lab T4/T3.
+   - Lab Tahap 3 dan Lab Tahap 4 tetap dapat dibuka dari Lab Tahap 5.
 
 ---
 
-## 4. Daftar Dokumentasi Tahap 4
-- [`docs/DOKUMENTASI_SINGKAT_TAHAP_4.md`](docs/DOKUMENTASI_SINGKAT_TAHAP_4.md) — **ringkasan singkat implementasi & hasil pengujian**
-- [`docs/TEST_PLAN_TAHAP_4.md`](docs/TEST_PLAN_TAHAP_4.md) — rencana & matriks test case
-- [`docs/TESTING_TAHAP_4.md`](docs/TESTING_TAHAP_4.md) — laporan eksekusi & bukti
-- [`docs/BUG_TRACKER_TAHAP_4.md`](docs/BUG_TRACKER_TAHAP_4.md) — bug, akar masalah, perbaikan, verifikasi
-- [`docs/PROFILING_REPORT_TAHAP_4.md`](docs/PROFILING_REPORT_TAHAP_4.md) — profiling CPU, memori, baterai, frame rate
-- [`docs/SECURITY_ACCESSIBILITY.md`](docs/SECURITY_ACCESSIBILITY.md) — validasi keamanan & aksesibilitas
-- [`docs/CHANGELOG_TAHAP_4.md`](docs/CHANGELOG_TAHAP_4.md) — perubahan Tahap 3 → Tahap 4
-- [`docs/TEAM_CONTRIBUTION.md`](docs/TEAM_CONTRIBUTION.md) — kontribusi tim + **5 jawaban siap salin Draft Editor Tahap 4**
-- [`docs/evidence/`](docs/evidence/) — log Jest, hasil JSON, coverage, ringkasan pengujian
+## 4. Daftar Dokumentasi Tahap 5
 
-Dokumentasi Tahap 2–3 sebelumnya tetap dipertahankan pada folder `docs/`.
+- [`docs/DOKUMENTASI_SINGKAT_TAHAP_5.md`](docs/DOKUMENTASI_SINGKAT_TAHAP_5.md) — ringkasan implementasi & hasil
+- [`docs/OPTIMASI_TAHAP_5.md`](docs/OPTIMASI_TAHAP_5.md) — laporan lima optimasi dan verifikasi
+- [`docs/RELEASE_NOTES_TAHAP_5.md`](docs/RELEASE_NOTES_TAHAP_5.md) — catatan rilis v5.0.0
+- [`docs/CHANGELOG_TAHAP_5.md`](docs/CHANGELOG_TAHAP_5.md) — perubahan Tahap 4 → Tahap 5
+- [`docs/REFLEKSI_TAHAP_5.md`](docs/REFLEKSI_TAHAP_5.md) — refleksi pembelajaran tim
+- [`docs/DEMO_VIDEO_TAHAP_5.md`](docs/DEMO_VIDEO_TAHAP_5.md) — storyboard, naskah, panduan unggah YouTube
+- [`docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`](docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md) — 5 jawaban, refleksi, job-desk, panduan submit
+- [`docs/poster/POSTER_TAHAP5.png`](docs/poster/POSTER_TAHAP5.png) dan `.pdf` — poster produk akhir
+- [`docs/video/DEMO_TAHAP5.mp4`](docs/video/DEMO_TAHAP5.mp4) — video demo bernarasi
+- [`docs/evidence/EVIDENCE_TAHAP5.pdf`](docs/evidence/EVIDENCE_TAHAP5.pdf) — evidence submission Kognova
+- [`docs/evidence/`](docs/evidence/) — log Jest, hasil JSON, coverage, ringkasan
+- [`docs/screenshots/`](docs/screenshots/) — screenshot asli lima peran & Lab T3/T4/T5
+
+Dokumentasi Tahap 2–4 sebelumnya tetap dipertahankan pada folder `docs/`.
 
 ---
 
-## 5. Hasil Pengujian Ringkas (per 3 Desember 2026)
+## 5. Hasil Pengujian Ringkas (per 23 Desember 2026)
+
 | Metrik | Hasil |
 | :--- | :--- |
-| Test suite | **22 / 22 lulus** |
-| Test otomatis | **129 / 129 lulus (100%)** |
-| Statement coverage | **66,17%** |
-| Line coverage | **66,75%** |
+| Test suite | **24 / 24 lulus** |
+| Test otomatis | **135 / 135 lulus (100%)** |
+| Statement coverage | **66,30%** |
+| Line coverage | **66,89%** |
 | Function coverage | **55,33%** |
 | Branch coverage | **51,94%** |
 | `tsc --noEmit` | **0 error** |
 | Audit keamanan | **8 kontrol lulus, skor 100/100** (mode mock) |
 | Audit aksesibilitas | **14 pemeriksaan otomatis lulus, skor 100/100** |
+| Web build | **1,64 MB** (69 berkas, sebelum kompresi); arsip **0,48 MB** |
+| Checklist rilis | **5 / 5** |
+
+---
+
+## 6. Kesiapan Rilis & Keterbatasan
+
+**Siap:** web final, source code, ikon, konfigurasi EAS, test, audit, poster, video demo, evidence PDF, dan dokumentasi.
+
+**Langkah berikutnya:** build APK/AAB melalui EAS, deploy web ke hosting HTTPS, siapkan backend produksi, konfigurasi OAuth PKCE dan push notification, unggah video ke YouTube publik, serta uji perangkat fisik. Detail rencana ada di `docs/REFLEKSI_TAHAP_5.md` dan `docs/PENGUMPULAN_KOGNOVA_TAHAP_5.md`.
+
+---
+
+## 7. Tautan
+
+- Repository: `https://github.com/IlhamAntonika/APP-IHSANKU`
+- Video demo: unggah `docs/video/DEMO_TAHAP5.mp4` ke YouTube publik lalu tempel tautannya di Kognova dan `constants/tahap5Data.ts`.

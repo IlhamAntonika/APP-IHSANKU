@@ -7,7 +7,7 @@ import { Typography } from '../../constants/typography';
 /**
  * RoleProfileCard — Mengadopsi desain kartu "Informasi Pribadi + Status Aktif" pada referensi ZIP (12.47.37.jpeg)
  */
-export const RoleProfileCard: React.FC<{
+const RoleProfileCardComponent: React.FC<{
   name: string;
   identifier: string;
   roleLabel: string;
@@ -71,6 +71,8 @@ export const RoleProfileCard: React.FC<{
   );
 };
 
+export const RoleProfileCard = React.memo(RoleProfileCardComponent);
+
 export interface QuickMenuItem {
   label: string;
   icon: string;
@@ -82,7 +84,7 @@ export interface QuickMenuItem {
  * QuickMenuGrid — Mengadopsi grid menu ikon berlabel 4x2 dari referensi ZIP (12.47.37.jpeg)
  * Dibuat lebih clean, minimalis, dan menggunakan warna hijau pesantren.
  */
-export const QuickMenuGrid: React.FC<{
+const QuickMenuGridComponent: React.FC<{
   title?: string;
   items: QuickMenuItem[];
   onSelectRoute: (route: string) => void;
@@ -115,10 +117,12 @@ export const QuickMenuGrid: React.FC<{
   </View>
 );
 
+export const QuickMenuGrid = React.memo(QuickMenuGridComponent);
+
 /**
  * MetricSummaryRow — Mengadopsi 3 kartu metrik status (Total / Lulus / Belum) dari referensi ZIP (12.47.40 (1).jpeg)
  */
-export const MetricSummaryRow: React.FC<{
+const MetricSummaryRowComponent: React.FC<{
   items: {
     label: string;
     value: string | number;
@@ -160,10 +164,12 @@ export const MetricSummaryRow: React.FC<{
   );
 };
 
+export const MetricSummaryRow = React.memo(MetricSummaryRowComponent);
+
 /**
  * GradeCircleBadge — Mengadopsi badge nilai melingkar dari referensi ZIP KHS/Transkrip (12.47.38 (2).jpeg)
  */
-export const GradeCircleBadge: React.FC<{
+const GradeCircleBadgeComponent: React.FC<{
   value: string;
   caption?: string;
 }> = ({ value, caption = 'Predikat' }) => (
@@ -175,10 +181,12 @@ export const GradeCircleBadge: React.FC<{
   </View>
 );
 
+export const GradeCircleBadge = React.memo(GradeCircleBadgeComponent);
+
 /**
  * StatusBadge — Badge status dengan kombinasi Ikon + Teks + Warna (Inklusif bagi buta warna)
  */
-export const StatusBadge: React.FC<{
+const StatusBadgeComponent: React.FC<{
   label: string;
   tone?: 'success' | 'warning' | 'error' | 'info';
 }> = ({ label, tone = 'success' }) => {
@@ -197,6 +205,8 @@ export const StatusBadge: React.FC<{
     </View>
   );
 };
+
+export const StatusBadge = React.memo(StatusBadgeComponent);
 
 const styles = StyleSheet.create({
   profileHeaderBox: {

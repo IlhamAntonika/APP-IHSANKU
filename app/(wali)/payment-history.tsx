@@ -1,10 +1,11 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useMemo } from 'react';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { formatRupiah } from '../../utils/formatters';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
@@ -15,7 +16,7 @@ import { Spacing, Radius } from '../../constants/spacing';
  */
 export default function WaliPaymentHistoryScreen() {
   const { payments } = useApp();
-  const paidList = payments.filter((p) => p.status === 'Lunas');
+  const paidList = useMemo(() => payments.filter((p) => p.status === 'Lunas'), [payments]);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -26,9 +27,14 @@ export default function WaliPaymentHistoryScreen() {
         fallbackRoute="/(wali)/payments"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        {paidList.map((item) => (
-          <View key={item.id} style={styles.card}>
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={paidList}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
             <View style={styles.topRow}>
               <Text style={styles.titleText}>{item.title}</Text>
               <StatusBadge label="Lunas" tone="success" />
@@ -42,8 +48,8 @@ export default function WaliPaymentHistoryScreen() {
             <Text style={styles.metaText}>Waktu Bayar: {item.paidAt}</Text>
             <Text style={styles.refText}>Kode Referensi: {item.referenceCode}</Text>
           </View>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="wali" />
     </SafeAreaView>
@@ -54,6 +60,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

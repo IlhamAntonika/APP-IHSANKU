@@ -1,6 +1,6 @@
 {
-  "name": "ihsanku-tahap-4",
-  "version": "4.0.0",
+  "name": "ihsanku-tahap-5",
+  "version": "5.0.0",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
@@ -11,7 +11,11 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "test:coverage": "jest --runInBand --coverage --coverageReporters=text --coverageReporters=json-summary",
-    "test:ci": "jest --runInBand --ci --json --outputFile=docs/evidence/jest-results.json"
+    "test:ci": "jest --runInBand --ci --json --outputFile=docs/evidence/jest-results-tahap5.json",
+    "verify": "npm run typecheck && npm test -- --silent",
+    "export:web": "expo export --platform web --output-dir dist",
+    "build:android:preview": "eas build -p android --profile preview",
+    "build:android:production": "eas build -p android --profile production"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -35,7 +39,8 @@
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.30.1"
+    "react-native-screens": "~4.30.1",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
@@ -70,5 +75,5 @@
     "coverageDirectory": "docs/evidence/coverage"
   },
   "private": true,
-  "description": "IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri (Tahap 4: Testing, Profiling, Keamanan, dan Aksesibilitas)"
+  "description": "IHSANKU — Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri (Tahap 5: Final Product, Optimasi, Rilis, dan Publikasi)"
 }

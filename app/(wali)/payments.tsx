@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
@@ -7,6 +7,7 @@ import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { SegmentedTabs, AppButton } from '../../components/forms/AppForms';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { formatRupiah } from '../../utils/formatters';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
@@ -24,11 +25,15 @@ export default function WaliPaymentsScreen() {
   const { payments } = useApp();
   const [tab, setTab] = useState('Semester Ini');
 
-  const filteredPayments = payments.filter((p) => {
-    if (tab === 'Semester Ini') return p.status === 'Belum Lunas';
-    if (tab === 'Riwayat') return p.status === 'Lunas';
-    return true;
-  });
+  const filteredPayments = useMemo(
+    () =>
+      payments.filter((p) => {
+        if (tab === 'Semester Ini') return p.status === 'Belum Lunas';
+        if (tab === 'Riwayat') return p.status === 'Lunas';
+        return true;
+      }),
+    [payments, tab]
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -39,26 +44,40 @@ export default function WaliPaymentsScreen() {
         fallbackRoute="/(wali)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <SegmentedTabs
-          options={['Semester Ini', 'Semua', 'Riwayat']}
-          selected={tab}
-          onSelect={(opt) => {
-            if (opt === 'Riwayat') {
-              router.push('/(wali)/payment-history' as any);
-            } else {
-              setTab(opt);
-            }
-          }}
-        />
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={filteredPayments}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <>
+            <SegmentedTabs
+              options={['Semester Ini', 'Semua', 'Riwayat']}
+              selected={tab}
+              onSelect={(opt) => {
+                if (opt === 'Riwayat') {
+                  router.push('/(wali)/payment-history' as any);
+                } else {
+                  setTab(opt);
+                }
+              }}
+            />
 
-        <Text style={styles.semesterHeading}>Semester Ganjil 2026/2027</Text>
-
-        {filteredPayments.map((bill) => {
+            <Text style={styles.semesterHeading}>Semester Ganjil 2026/2027</Text>
+          </>
+        }
+        ListFooterComponent={
+          <AppButton
+            title="Buka Halaman Riwayat Pembayaran Lunas →"
+            variant="secondary"
+            onPress={() => router.push('/(wali)/payment-history' as any)}
+          />
+        }
+        renderItem={({ item: bill }) => {
           const isPaid = bill.status === 'Lunas';
           return (
             <TouchableOpacity
-              key={bill.id}
               style={styles.billCard}
               onPress={() =>
                 router.push({
@@ -71,10 +90,7 @@ export default function WaliPaymentsScreen() {
             >
               <View style={styles.cardHeaderRow}>
                 <Text style={styles.billTitle}>{bill.title}</Text>
-                <StatusBadge
-                  label={bill.status}
-                  tone={isPaid ? 'success' : 'warning'}
-                />
+                <StatusBadge label={bill.status} tone={isPaid ? 'success' : 'warning'} />
               </View>
 
               <View style={styles.divider} />
@@ -98,14 +114,8 @@ export default function WaliPaymentsScreen() {
               </View>
             </TouchableOpacity>
           );
-        })}
-
-        <AppButton
-          title="Buka Halaman Riwayat Pembayaran Lunas →"
-          variant="secondary"
-          onPress={() => router.push('/(wali)/payment-history' as any)}
-        />
-      </ScrollView>
+        }}
+      />
 
       <RoleBottomNav role="wali" />
     </SafeAreaView>
@@ -116,6 +126,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

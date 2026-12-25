@@ -86,7 +86,7 @@ export default function LoginScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.brandBanner}>
-          <Text style={styles.brandBadge}>SISTEM MANAJEMEN PESANTREN INKLUSIF • TAHAP 3</Text>
+          <Text style={styles.brandBadge}>SISTEM MANAJEMEN PESANTREN INKLUSIF • TAHAP 5</Text>
           <Text style={styles.brandTitle}>IHSANKU</Text>
           <Text style={styles.brandSubtitle}>
             Autentikasi JWT via REST API Client ({apiTransportMode.toUpperCase()}) dengan penyimpanan token aman di expo-secure-store.

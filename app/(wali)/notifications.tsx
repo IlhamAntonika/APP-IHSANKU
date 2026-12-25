@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
@@ -7,6 +7,7 @@ import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { AppButton } from '../../components/forms/AppForms';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { getDefaultRouteForCategory } from '../../services/communication/notificationService';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
@@ -60,42 +61,49 @@ export default function WaliNotificationsScreen() {
         fallbackRoute="/(wali)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.pushCard}>
-          <View style={styles.topRow}>
-            <Text style={styles.pushTitle}>Status Notifikasi Perangkat</Text>
-            <StatusBadge
-              label={`Izin: ${notificationPermission}`}
-              tone={notificationPermission === 'granted' ? 'success' : 'warning'}
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={notifications}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <>
+            <View style={styles.pushCard}>
+              <View style={styles.topRow}>
+                <Text style={styles.pushTitle}>Status Notifikasi Perangkat</Text>
+                <StatusBadge
+                  label={`Izin: ${notificationPermission}`}
+                  tone={notificationPermission === 'granted' ? 'success' : 'warning'}
+                />
+              </View>
+              <Text style={styles.pushDesc}>
+                Expo Push Token: {expoPushToken || 'Belum terdaftar (Local Notification siap diuji)'}
+              </Text>
+              <View style={styles.btnRow}>
+                <View style={{ flex: 1 }}>
+                  <AppButton
+                    title="Aktifkan Izin / Push"
+                    variant="secondary"
+                    onPress={handleRequestAndRegister}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <AppButton title="🔔 Uji Notifikasi Lokal" onPress={handleSendLocalTest} />
+                </View>
+              </View>
+              {notifFeedback ? <Text style={styles.feedbackText}>ℹ {notifFeedback}</Text> : null}
+            </View>
+
+            <AppButton
+              title="✓ Tandai Semua Notifikasi Sudah Dibaca"
+              variant="secondary"
+              onPress={markAllNotificationsRead}
             />
-          </View>
-          <Text style={styles.pushDesc}>
-            Expo Push Token: {expoPushToken || 'Belum terdaftar (Local Notification siap diuji)'}
-          </Text>
-          <View style={styles.btnRow}>
-            <View style={{ flex: 1 }}>
-              <AppButton
-                title="Aktifkan Izin / Push"
-                variant="secondary"
-                onPress={handleRequestAndRegister}
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <AppButton title="🔔 Uji Notifikasi Lokal" onPress={handleSendLocalTest} />
-            </View>
-          </View>
-          {notifFeedback ? <Text style={styles.feedbackText}>ℹ {notifFeedback}</Text> : null}
-        </View>
-
-        <AppButton
-          title="✓ Tandai Semua Notifikasi Sudah Dibaca"
-          variant="secondary"
-          onPress={markAllNotificationsRead}
-        />
-
-        {notifications.map((item) => (
+          </>
+        }
+        renderItem={({ item }) => (
           <TouchableOpacity
-            key={item.id}
             style={[styles.card, !item.isRead && styles.unreadCard]}
             onPress={() => handleOpenNotification(item.id, item.category)}
             accessibilityRole="button"
@@ -121,8 +129,8 @@ export default function WaliNotificationsScreen() {
             <Text style={styles.messageText}>{item.message}</Text>
             <Text style={styles.navHint}>Ketuk untuk membuka halaman {item.category} ›</Text>
           </TouchableOpacity>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="wali" />
     </SafeAreaView>
@@ -133,6 +141,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

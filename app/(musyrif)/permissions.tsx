@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
@@ -9,6 +9,7 @@ import { OfflineSyncBanner } from '../../components/common/OfflineSyncBanner';
 import { AppButton } from '../../components/forms/AppForms';
 import { StatusBadge } from '../../components/cards/AppCards';
 import { SuccessBanner } from '../../components/common/StateViews';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius, TouchTarget } from '../../constants/spacing';
 
@@ -39,21 +40,29 @@ export default function MusyrifPermissionApprovalScreen() {
         fallbackRoute="/(musyrif)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <OfflineSyncBanner />
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={permissions}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <>
+            <OfflineSyncBanner />
 
-        {feedback ? (
-          <SuccessBanner message={feedback} onDismiss={() => setFeedback('')} />
-        ) : null}
+            {feedback ? (
+              <SuccessBanner message={feedback} onDismiss={() => setFeedback('')} />
+            ) : null}
 
-        <AppButton
-          title="+ Buat Pengajuan Perizinan Baru"
-          variant="secondary"
-          onPress={() => router.push('/(musyrif)/permission-request' as any)}
-        />
-
-        {permissions.map((perm) => (
-          <View key={perm.id} style={styles.card}>
+            <AppButton
+              title="+ Buat Pengajuan Perizinan Baru"
+              variant="secondary"
+              onPress={() => router.push('/(musyrif)/permission-request' as any)}
+            />
+          </>
+        }
+        renderItem={({ item: perm }) => (
+          <View style={styles.card}>
             <View style={styles.topRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.studentName}>
@@ -117,8 +126,8 @@ export default function MusyrifPermissionApprovalScreen() {
               </TouchableOpacity>
             )}
           </View>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="musyrif" />
     </SafeAreaView>
@@ -129,6 +138,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

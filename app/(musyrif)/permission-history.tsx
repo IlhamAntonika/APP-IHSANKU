@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { SegmentedTabs } from '../../components/forms/AppForms';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
 
@@ -17,8 +18,9 @@ export default function MusyrifPermissionHistoryScreen() {
   const { permissions } = useApp();
   const [filterStatus, setFilterStatus] = useState('Semua');
 
-  const filtered = permissions.filter(
-    (p) => filterStatus === 'Semua' || p.status === filterStatus
+  const filtered = useMemo(
+    () => permissions.filter((p) => filterStatus === 'Semua' || p.status === filterStatus),
+    [permissions, filterStatus]
   );
 
   return (
@@ -30,15 +32,21 @@ export default function MusyrifPermissionHistoryScreen() {
         fallbackRoute="/(musyrif)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <SegmentedTabs
-          options={['Semua', 'Disetujui', 'Sudah Kembali', 'Menunggu']}
-          selected={filterStatus}
-          onSelect={setFilterStatus}
-        />
-
-        {filtered.map((perm) => (
-          <View key={perm.id} style={styles.card}>
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={filtered}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <SegmentedTabs
+            options={['Semua', 'Disetujui', 'Sudah Kembali', 'Menunggu']}
+            selected={filterStatus}
+            onSelect={setFilterStatus}
+          />
+        }
+        renderItem={({ item: perm }) => (
+          <View style={styles.card}>
             <View style={styles.topRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.studentName}>
@@ -65,8 +73,8 @@ export default function MusyrifPermissionHistoryScreen() {
             <Text style={styles.metaText}>Penjemput: {perm.pickupPerson}</Text>
             <Text style={styles.metaText}>Diverifikasi oleh: {perm.approvedBy}</Text>
           </View>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="musyrif" />
     </SafeAreaView>
@@ -77,6 +85,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

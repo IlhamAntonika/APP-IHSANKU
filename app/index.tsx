@@ -45,7 +45,7 @@ export default function SplashScreen() {
           Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri
         </Text>
         <Text style={styles.subInfo}>
-          Tahap 3: REST API • JWT • Offline-First • LBS • Sensor • Komunikasi
+          Tahap 5: Final Product • Optimasi • Rilis • Publikasi
         </Text>
 
         {isHydratingSession ? (

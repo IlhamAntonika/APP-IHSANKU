@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
+import { useDiagnostics } from '../../context/DiagnosticsContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { OfflineSyncBanner } from '../../components/common/OfflineSyncBanner';
 import { AppButton, SegmentedTabs } from '../../components/forms/AppForms';
@@ -49,7 +50,6 @@ export default function Tahap3LabScreen() {
     switchApiTransportMode,
     mockFailureMode,
     setMockFailure,
-    apiLogs,
     refreshDataFromApi,
     isLoadingApiData,
     apiDataError,
@@ -65,6 +65,7 @@ export default function Tahap3LabScreen() {
     lifecycleState,
     lifecycleHistory,
   } = useApp();
+  const { apiLogs } = useDiagnostics();
 
   const [storageBackend, setStorageBackend] = useState('Memeriksa...');
   const [apiFeedback, setApiFeedback] = useState('');

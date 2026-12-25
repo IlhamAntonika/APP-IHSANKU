@@ -1,0 +1,11 @@
+
+> ihsanku-tahap-5@5.0.0 test:ci
+> jest --runInBand --ci --json --outputFile=docs/evidence/jest-results-tahap5.json
+
+
+Test Suites: 24 passed, 24 total
+Tests:       135 passed, 135 total
+Snapshots:   0 total
+Time:        6.251 s
+Ran all test suites.
+Test results written to: docs\evidence\jest-results-tahap5.json

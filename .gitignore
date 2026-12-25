@@ -46,3 +46,7 @@ coverage/
 .DS_Store
 Thumbs.db
 .vscode/settings.json
+
+# Local assistant configuration (not part of the app deliverable)
+.kilo/
+AGENTS.md

@@ -3,6 +3,7 @@ import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider, useApp } from '../context/AppContext';
+import { DiagnosticsProvider } from '../context/DiagnosticsContext';
 import { Colors } from '../constants/colors';
 import { NotificationService } from '../services/communication/notificationService';
 import { canRoleAccessRouteGroup, ROLE_HOME_ROUTE } from '../services/auth/authService';
@@ -70,7 +71,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
-        <RootNavigationGuard />
+        <DiagnosticsProvider>
+          <RootNavigationGuard />
+        </DiagnosticsProvider>
       </AppProvider>
     </SafeAreaProvider>
   );

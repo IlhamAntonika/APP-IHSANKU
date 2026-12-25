@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { SegmentedTabs } from '../../components/forms/AppForms';
 import { GradeCircleBadge, StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
 
@@ -17,8 +18,9 @@ export default function UstadzTahfidzHistoryScreen() {
   const { tahfidzRecords } = useApp();
   const [filterType, setFilterType] = useState('Semua');
 
-  const filtered = tahfidzRecords.filter(
-    (rec) => filterType === 'Semua' || rec.type === filterType
+  const filtered = useMemo(
+    () => tahfidzRecords.filter((rec) => filterType === 'Semua' || rec.type === filterType),
+    [tahfidzRecords, filterType]
   );
 
   return (
@@ -30,15 +32,21 @@ export default function UstadzTahfidzHistoryScreen() {
         fallbackRoute="/(ustadz)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <SegmentedTabs
-          options={['Semua', 'Ziyadah', 'Murajaah']}
-          selected={filterType}
-          onSelect={setFilterType}
-        />
-
-        {filtered.map((rec) => (
-          <View key={rec.id} style={styles.card}>
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={filtered}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        ListHeaderComponent={
+          <SegmentedTabs
+            options={['Semua', 'Ziyadah', 'Murajaah']}
+            selected={filterType}
+            onSelect={setFilterType}
+          />
+        }
+        renderItem={({ item: rec }) => (
+          <View style={styles.card}>
             <View style={{ flex: 1 }}>
               <View style={styles.badgeLine}>
                 <StatusBadge
@@ -63,8 +71,8 @@ export default function UstadzTahfidzHistoryScreen() {
               caption={rec.predicate}
             />
           </View>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="ustadz" />
     </SafeAreaView>
@@ -75,6 +83,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

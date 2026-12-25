@@ -1,0 +1,12 @@
+﻿IHSANKU v5.0.0 - Web Smoke Test (Edge headless, http://127.0.0.1:8787, dist build 23 Desember 2026)
+
+[1] Musyrif -> Lab Tahap 5
+AFTER LOGIN: Dashboard Musyrif | Kedisiplinan, Ibadah & Perizinan Asrama | Lab T5 | ? Panduan | Ganti Role | ● ONLINE • UNKNOWN • API MOCK | Uji 7 Kondisi Offline ▼ | Internet Tersedia • Terhubung ke Layanan API IHSANKU | Input data langsung dikirim melalui REST API client dan di-cache secara lokal. | US | Ustadz Salman Al-Farisi | N
+LAB BTN COUNT: 1
+AFTER LAB: < | Kembali | Lab Tahap 5 | Final Product, Optimasi, Rilis & Publikasi | Lab T5 | ? Panduan | Ganti Role | ● ONLINE • UNKNOWN • API MOCK | Uji 7 Kondisi Offline ▼ | Internet Tersedia • Terhubung ke Layanan API IHSANKU | Input data langsung dikirim melalui REST API client dan di-cache secara lokal. | FINAL PRODUCT • v5.0.0 | IHSANKU Siap Rilis | Aplikasi Mobile Manajemen Pesantren & Portal Wali Santri | ✓ Release Candidate | Pe
+ERRORS: 
+
+[2] Wali Santri -> Riwayat Bayar
+PAYMENT_HISTORY: < | Kembali | Riwayat Pembayaran | Bukti Kuitansi Lunas SPP & Donasi | Lab T5 | ? Panduan | Ganti Role | SPP & Syahriyah Asrama — Oktober 2026 | ✓ Lunas | Nominal Dibayarkan: | Rp1.250.000 | Metode: QRIS Pesantren Al-Ihsan | Waktu Bayar: 14 Okt 2026 • 19.20 WIB | Kode Referensi: QRIS-IHS-20261014-8821 | Her-Registrasi & Kitab Diniyah Semester Ganjil | ✓ Lunas | Nominal Dibayarkan: | Rp850.000 | Metode: Virtual Accoun
+HAS_HEADING: true
+ERRORS: 

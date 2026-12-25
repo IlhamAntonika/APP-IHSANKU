@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { StatusBadge } from '../../components/cards/AppCards';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
 
@@ -24,9 +25,14 @@ export default function SantriLibraryScreen() {
         fallbackRoute="/(santri)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        {libraryLoans.map((book) => (
-          <View key={book.id} style={styles.card}>
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={libraryLoans}
+        keyExtractor={(item) => item.id}
+        {...LIST_PERF_PROPS}
+        renderItem={({ item: book }) => (
+          <View style={styles.card}>
             <View style={styles.topRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.bookTitle}>{book.bookTitle}</Text>
@@ -42,8 +48,8 @@ export default function SantriLibraryScreen() {
             <Text style={styles.metaText}>Tanggal Pinjam: {book.borrowDate}</Text>
             <Text style={styles.metaText}>Batas Pengembalian: {book.dueDate}</Text>
           </View>
-        ))}
-      </ScrollView>
+        )}
+      />
 
       <RoleBottomNav role="santri" />
     </SafeAreaView>
@@ -54,6 +60,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

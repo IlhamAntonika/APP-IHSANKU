@@ -1,0 +1,80 @@
+
+> ihsanku-tahap-5@5.0.0 export:web
+> expo export --platform web --output-dir dist
+
+env: load .env
+env: export EXPO_PUBLIC_API_BASE_URL EXPO_PUBLIC_API_MODE EXPO_PUBLIC_API_TIMEOUT_MS EXPO_PUBLIC_EAS_PROJECT_ID EXPO_PUBLIC_OAUTH_CLIENT_ID EXPO_PUBLIC_OAUTH_DISCOVERY_ISSUER EXPO_PUBLIC_OAUTH_REDIRECT_SCHEME EXPO_PUBLIC_PESANTREN_LAT EXPO_PUBLIC_PESANTREN_LNG EXPO_PUBLIC_PESANTREN_RADIUS_M
+Starting Metro Bundler
+
+Web Bundled 1392ms node_modules\expo-router\entry.js (994 modules)
+
+› Assets (18):
+node_modules\expo-router\assets\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+node_modules\expo-router\assets\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+node_modules\expo-router\assets\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+node_modules\expo-router\assets\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+node_modules\expo-router\assets\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+node_modules\expo-router\assets\react-navigation\elements\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+node_modules\expo-router\assets\react-navigation\elements\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+node_modules\expo-router\assets\react-navigation\elements\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+node_modules\expo-router\assets\react-navigation\elements\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+node_modules\expo-router\assets\react-navigation\elements\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+node_modules\expo-router\assets\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+node_modules\expo-router\assets\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+
+› web bundles (48):
+_expo/static/js/web/__common-ba081e7a6c16833855f09d30869bf059.js (308KB)
+_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js (10KB)
+_expo/static/js/web/_layout-ebda3852127e446a3a7bb7600609a6e4.js (1.3KB)
+_expo/static/js/web/academic-8edbf50ee87c9ace98754d649ee70902.js (3.8KB)
+_expo/static/js/web/academic-reports-21f2a021ebf993e270e73e1192a18522.js (2KB)
+_expo/static/js/web/admin-reports-d0e310441776d1f396118633f5e2f745.js (2.1KB)
+_expo/static/js/web/attendance-441e4ae2925073a09ebfc39200bd230e.js (4.8KB)
+_expo/static/js/web/attendance-history-b5a55643008a5edf316c66266099d090.js (2.7KB)
+_expo/static/js/web/attendance-summary-b48b677d9431e2d5ce66125a129210cb.js (2.4KB)
+_expo/static/js/web/cashless-5a6a5e6323e81718ab94873e1f647c88.js (3.1KB)
+_expo/static/js/web/child-profile-e6de399a59c8a3960efb0ffce19f1169.js (7.9KB)
+_expo/static/js/web/dashboard-263d552231e07727e36aea4a63766166.js (5.5KB)
+_expo/static/js/web/dashboard-4cfe97937b7305b7e644d79a161b1857.js (2.7KB)
+_expo/static/js/web/dashboard-ce41bb00919b73602deb8dcd5332fdab.js (3.4KB)
+_expo/static/js/web/dashboard-d7868811da65b824ca39019863e4b54e.js (6.2KB)
+_expo/static/js/web/dashboard-e1669b40a8bf50601f4435cb18f786b8.js (4.3KB)
+_expo/static/js/web/discipline-7025a663c7f2a02da5cb98d6cba92905.js (2.8KB)
+_expo/static/js/web/entry-c424fa9e88fa2fbc5ef4c7d7f5676b02.js (1.1MB)
+_expo/static/js/web/finance-summary-e6e467bdfa55692e45d3aa90924ec8a6.js (3.2KB)
+_expo/static/js/web/forgot-password-61e2db5f2617b935a0004519f5b89d39.js (2.2KB)
+_expo/static/js/web/grades-0e7e4eb0f35269b521d4a5cfb0dfb9da.js (5.4KB)
+_expo/static/js/web/health-56416c3370d8263bc5684602debbaafe.js (5.4KB)
+_expo/static/js/web/history-17588276268aa754f0bec6cce8483ea2.js (2.2KB)
+_expo/static/js/web/identity-card-4780233453f146b9a333d5c6e9b0b1f5.js (5.8KB)
+_expo/static/js/web/index-4c70921ad65c2c6cf7174d7b35cbaebd.js (2.9KB)
+_expo/static/js/web/library-eff4907c67320e9cbc4cccf1a1b2c45b.js (2.2KB)
+_expo/static/js/web/login-7950d39c2c795f203e941622bf88bb88.js (7.3KB)
+_expo/static/js/web/notifications-ba5b35615ac68acbbf146c12b623cc89.js (4.3KB)
+_expo/static/js/web/patrol-lbs-358bdee35c896362078d16421090099f.js (8.5KB)
+_expo/static/js/web/payment-detail-92e9680b088c3e748ba9e353f9f594cf.js (5KB)
+_expo/static/js/web/payment-history-e707f9d99b2ca466e91573e1c6f57ec1.js (2.5KB)
+_expo/static/js/web/payments-ac99f5f97891354be3fc5269daee01b5.js (3.9KB)
+_expo/static/js/web/permission-history-bd4a6cd866c0a4d75842eba953b47726.js (2.6KB)
+_expo/static/js/web/permission-request-4440b113f26d44ac225c393558184fa8.js (6.3KB)
+_expo/static/js/web/permissions-6a53deb96c81a96419991e7a7b1ea182.js (4.6KB)
+_expo/static/js/web/reports-47775361d040ddbecd89816099ef34bc.js (2.4KB)
+_expo/static/js/web/student-detail-7b972dc6b84c0a77fe6e19bc4dfd10b6.js (4KB)
+_expo/static/js/web/student-detail-b4257e7a9fac1050f5bceb8765c65c9a.js (4.5KB)
+_expo/static/js/web/student-summary-609f1a1b50e9cc80d15e68d452a38f9c.js (2.4KB)
+_expo/static/js/web/students-5d8bead4f56e7078df49d3a22731e2f7.js (3.5KB)
+_expo/static/js/web/students-aa0438639c38e5ae92029583c3b9af60.js (3KB)
+_expo/static/js/web/tahap3-lab-71ad4d03752ae797cd5a89c30b1f4cfe.js (13KB)
+_expo/static/js/web/tahap4-lab-3aabdeb0b581d0639ccc125ba7aeee69.js (45KB)
+_expo/static/js/web/tahap5-lab-8840a0c41ae140265f0e324cbd277c0a.js (17KB)
+_expo/static/js/web/tahfidz-14dd3c5523d65546901bd8e92ba94805.js (4.3KB)
+_expo/static/js/web/tahfidz-c316be81cc933e6ad80a293272a96fd8.js (5.9KB)
+_expo/static/js/web/tahfidz-history-1a059d2f785cf5ebf80a1676f276f65d.js (2.7KB)
+_expo/static/js/web/violations-d2be60bf5d41308a30593696fb2169b5.js (4.9KB)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.4KB)
+metadata.json (49B)
+
+Exported: dist

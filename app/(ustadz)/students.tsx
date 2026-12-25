@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useCallback, useMemo, useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../../context/AppContext';
@@ -8,8 +8,42 @@ import { RoleBottomNav } from '../../components/navigation/RoleBottomNav';
 import { AppInput, SegmentedTabs } from '../../components/forms/AppForms';
 import { StatusBadge } from '../../components/cards/AppCards';
 import { EmptyState } from '../../components/common/StateViews';
+import { LIST_PERF_PROPS } from '../../components/common/listConfig';
+import { Student } from '../../data/mockData';
 import { Colors } from '../../constants/colors';
 import { Spacing, Radius } from '../../constants/spacing';
+
+const StudentRow = React.memo(function StudentRow({
+  student,
+  onOpen,
+}: {
+  student: Student;
+  onOpen: (studentId: string) => void;
+}) {
+  return (
+    <TouchableOpacity
+      style={styles.studentCard}
+      onPress={() => onOpen(student.id)}
+      accessibilityRole="button"
+      accessibilityLabel={`Lihat detail santri ${student.name}`}
+    >
+      <View style={styles.cardTopRow}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.studentName}>{student.name}</Text>
+          <Text style={styles.studentMeta}>
+            NIS: {student.nis} • {student.className}
+          </Text>
+        </View>
+        <StatusBadge label={`${student.completedJuz}/${student.targetJuz} Juz`} tone="success" />
+      </View>
+      <View style={styles.divider} />
+      <View style={styles.bottomMetaRow}>
+        <Text style={styles.metaItem}>📖 {student.lastTahfidz}</Text>
+        <Text style={styles.detailLink}>Detail Santri ›</Text>
+      </View>
+    </TouchableOpacity>
+  );
+});
 
 /**
  * 2. Daftar Santri — Ustadz (app/(ustadz)/students.tsx)
@@ -21,14 +55,42 @@ export default function UstadzStudentsScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [classFilter, setClassFilter] = useState('Semua');
 
-  const filteredStudents = students.filter((s) => {
-    const matchesSearch =
-      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.nis.includes(searchQuery);
-    const matchesClass =
-      classFilter === 'Semua' || s.className.toLowerCase().includes(classFilter.toLowerCase());
-    return matchesSearch && matchesClass;
-  });
+  const filteredStudents = useMemo(() => {
+    const query = searchQuery.toLowerCase();
+    return students.filter((s) => {
+      const matchesSearch = s.name.toLowerCase().includes(query) || s.nis.includes(searchQuery);
+      const matchesClass =
+        classFilter === 'Semua' || s.className.toLowerCase().includes(classFilter.toLowerCase());
+      return matchesSearch && matchesClass;
+    });
+  }, [students, searchQuery, classFilter]);
+
+  const handleOpenStudent = useCallback(
+    (studentId: string) => {
+      router.push({
+        pathname: '/(ustadz)/student-detail',
+        params: { studentId },
+      } as any);
+    },
+    [router]
+  );
+
+  const header = (
+    <>
+      <AppInput
+        label="Cari Nama atau NIS Santri"
+        value={searchQuery}
+        onChangeText={setSearchQuery}
+        placeholder="Ketik nama santri atau NIS..."
+      />
+
+      <SegmentedTabs
+        options={['Semua', 'VIII-A', 'IX-B']}
+        selected={classFilter}
+        onSelect={setClassFilter}
+      />
+    </>
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -39,21 +101,14 @@ export default function UstadzStudentsScreen() {
         fallbackRoute="/(ustadz)/dashboard"
       />
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <AppInput
-          label="Cari Nama atau NIS Santri"
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          placeholder="Ketik nama santri atau NIS..."
-        />
-
-        <SegmentedTabs
-          options={['Semua', 'VIII-A', 'IX-B']}
-          selected={classFilter}
-          onSelect={setClassFilter}
-        />
-
-        {filteredStudents.length === 0 ? (
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.content}
+        data={filteredStudents}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <StudentRow student={item} onOpen={handleOpenStudent} />}
+        ListHeaderComponent={header}
+        ListEmptyComponent={
           <EmptyState
             title="Santri Tidak Ditemukan"
             description="Tidak ada data santri yang cocok dengan kata kunci pencarian Anda."
@@ -63,41 +118,9 @@ export default function UstadzStudentsScreen() {
               setClassFilter('Semua');
             }}
           />
-        ) : (
-          filteredStudents.map((s) => (
-            <TouchableOpacity
-              key={s.id}
-              style={styles.studentCard}
-              onPress={() =>
-                router.push({
-                  pathname: '/(ustadz)/student-detail',
-                  params: { studentId: s.id },
-                } as any)
-              }
-              accessibilityRole="button"
-              accessibilityLabel={`Lihat detail santri ${s.name}`}
-            >
-              <View style={styles.cardTopRow}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.studentName}>{s.name}</Text>
-                  <Text style={styles.studentMeta}>
-                    NIS: {s.nis} • {s.className}
-                  </Text>
-                </View>
-                <StatusBadge
-                  label={`${s.completedJuz}/${s.targetJuz} Juz`}
-                  tone="success"
-                />
-              </View>
-              <View style={styles.divider} />
-              <View style={styles.bottomMetaRow}>
-                <Text style={styles.metaItem}>📖 {s.lastTahfidz}</Text>
-                <Text style={styles.detailLink}>Detail Santri ›</Text>
-              </View>
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
+        }
+        {...LIST_PERF_PROPS}
+      />
 
       <RoleBottomNav role="ustadz" />
     </SafeAreaView>
@@ -108,6 +131,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  list: {
+    flex: 1,
   },
   content: {
     padding: Spacing.lg,

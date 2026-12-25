@@ -12,6 +12,7 @@ import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Battery from 'expo-battery';
 import { useApp } from '../../context/AppContext';
+import { useDiagnostics } from '../../context/DiagnosticsContext';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { OfflineSyncBanner } from '../../components/common/OfflineSyncBanner';
 import { AppButton } from '../../components/forms/AppForms';
@@ -66,7 +67,8 @@ const batteryStateLabel = (state: Battery.BatteryState): string => {
 
 export default function Tahap4LabScreen() {
   const router = useRouter();
-  const { currentUser, students, apiTransportMode, apiLogs } = useApp();
+  const { currentUser, students, apiTransportMode } = useApp();
+  const { apiLogs } = useDiagnostics();
 
   const [frameSummary, setFrameSummary] = useState<FrameRateSummary | null>(null);
   const [sampling, setSampling] = useState(false);
